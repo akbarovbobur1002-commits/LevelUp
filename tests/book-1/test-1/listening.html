@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEFR FULL LISTENING — Test 10</title>
+<style>
+:root{
+  --cefr-red:#d2122e;
+  --border:#c9c9c9;
+  --text:#1a1a1a;
+  --muted:#6b6b6b;
+  --bg-panel:#f0f0f0;
+  --focus-blue:#2b6fd6;
+  --highlight:#ffe066;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;}
+body{display:flex;flex-direction:column;overflow:hidden;}
+button,input,select{font:inherit;}
+#app{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;}
+.promo-banner{
+  flex:0 0 60px;
+  min-height:60px;
+  width:100%;
+  background:#1d3858;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 16px;
+  z-index:200;
+}
+.promo-inner{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;}
+.promo-text{color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1;font-weight:700;white-space:nowrap;}
+.promo-link{
+  height:42px;
+  padding:4px 18px 4px 8px;
+  border:2px solid #fff;
+  border-radius:24px;
+  background:#51add8;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  text-decoration:none;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:18px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.promo-link:hover{background:#429ec9;}
+.promo-icon{
+  width:28px;height:28px;border-radius:50%;background:#fff;color:#51add8;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding-left:2px;
+}
+.gate-screen{height:100%;display:flex;align-items:center;justify-content:center;background:#f5f5f5;padding:18px;}
+.gate-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:36px 40px;width:min(380px,100%);box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center;}
+.gate-logo{font-size:28px;font-weight:800;color:var(--cefr-red);letter-spacing:1px;margin-bottom:6px;}
+.gate-sub{font-size:13px;color:var(--muted);margin-bottom:24px;}
+.gate-card label{display:block;text-align:left;font-size:13px;font-weight:bold;margin-bottom:6px;}
+.gate-card input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:3px;font-size:15px;margin-bottom:16px;}
+.gate-card input:focus{outline:2px solid var(--focus-blue);border-color:var(--focus-blue);}
+.gate-btn{width:100%;padding:11px;background:#111;color:#fff;border:none;border-radius:3px;font-size:15px;cursor:pointer;}
+.gate-btn:hover{background:#000;}
+.gate-error{color:var(--cefr-red);font-size:13px;margin:-8px 0 12px;min-height:16px;text-align:left;}
+.gate-footer{margin-top:16px;font-size:11px;color:#999;}
+.gate-footer a{color:var(--focus-blue);text-decoration:none;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;border-bottom:1px solid var(--border);flex-shrink:0;background:#fff;min-height:64px;gap:14px;}
+.topbar-left{display:flex;align-items:center;gap:14px;min-width:0;}
+.cefr-logo{font-size:20px;font-weight:800;color:var(--cefr-red);letter-spacing:.5px;}
+.taker-id-block{font-size:12px;line-height:1.35;}
+.status-line{color:#333;font-size:12px;font-weight:bold;}
+.topbar-right{display:flex;align-items:center;gap:12px;font-size:18px;}
+.icon-btn{cursor:pointer;background:none;border:none;font-size:18px;color:#222;padding:4px;}
+.main-audio-shell{flex:0 0 60px;display:flex;align-items:center;padding:6px 14px;border-bottom:1px solid var(--border);background:#f7f8fa;}
+.main-audio-player{width:100%;height:44px;border:1px solid #cfd3d8;border-radius:22px;background:#f3f4f6;display:flex;align-items:center;gap:10px;padding:4px 12px;}
+.audio-part-badge{font-size:12px;font-weight:700;color:#1d3858;background:#e5ecf5;padding:4px 10px;border-radius:14px;white-space:nowrap;}
+.audio-skip{height:34px;min-width:54px;border:1px solid #d0d4da;border-radius:18px;background:#fff;color:#111;font-weight:700;cursor:pointer;font-size:12px;}
+.audio-play-main,.audio-icon-btn{border:none;background:transparent;cursor:pointer;color:#111;font-size:18px;}
+.audio-time{font-size:13px;white-space:nowrap;min-width:88px;color:#202124;}
+.audio-seek{flex:1;min-width:70px;accent-color:#5f6368;cursor:pointer;}
+.main-wrap{flex:1;overflow:hidden;position:relative;display:flex;background:#fff;}
+.content{flex:1;overflow-y:auto;padding:20px 70px 84px 26px;}
+.part-banner{background:var(--bg-panel);border:1px solid #ddd;border-radius:2px;padding:12px 16px;margin-bottom:18px;}
+.part-banner b{font-size:14px;}
+.part-banner .instr{font-size:13px;margin-top:3px;line-height:1.45;}
+.question-block{margin-bottom:14px;line-height:1.65;font-size:14px;}
+.qnum{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;border:1px solid #333;padding:0 6px;font-size:12px;font-weight:700;margin-right:8px;background:#fff;}
+input.blank{border:1px solid var(--focus-blue);border-radius:2px;padding:4px 8px;font-size:14px;width:165px;text-align:center;background:#fff;color:#111;margin:0 4px;}
+select.blank-select{border:1px solid var(--focus-blue);border-radius:2px;padding:4px 8px;font-size:13px;background:#fafcff;width:110px;color:#111;margin-left:6px;}
+.mc-opts label{display:block;margin:6px 0 0 28px;cursor:pointer;font-size:13px;}
+.mc-opts input{margin-right:8px;}
+.extract-header{background:#222;color:#fff;padding:5px 12px;font-size:13px;font-weight:700;margin:18px 0 12px;border-radius:2px;display:inline-block;}
+.box-list{background:#fafafa;border:1px solid #ddd;padding:12px 16px;margin-bottom:16px;border-radius:3px;font-size:13px;line-height:1.7;}
+.map-wrap{margin:14px 0 18px;padding:12px;border:1px solid #ccc;background:#fcfcfc;border-radius:4px;max-width:560px;}
+.notes-panel{width:260px;border-left:1px solid var(--border);background:#f0f0f0;padding:16px;flex-shrink:0;display:none;overflow-y:auto;}
+.notes-panel.open{display:block;}
+.notes-panel-title{font-weight:bold;font-size:13px;margin-bottom:12px;color:var(--cefr-red);}
+.note-entry{background:#fff;border:1px solid #ccc;border-radius:3px;padding:8px 10px;margin-bottom:8px;font-size:12px;}
+.nav-arrows{position:absolute;right:20px;bottom:16px;display:flex;gap:4px;z-index:10;}
+.nav-arrows button{width:42px;height:34px;background:#111;color:#fff;border:none;cursor:pointer;font-size:16px;}
+.nav-arrows button:disabled{background:#ccc;color:#888;cursor:not-allowed;}
+.bottombar{border-top:1px solid var(--border);display:flex;align-items:center;padding:0 16px;height:50px;flex-shrink:0;background:#fff;font-size:13px;justify-content:space-between;overflow-x:auto;gap:10px;}
+.part-nav-group{display:flex;align-items:center;gap:3px;flex-shrink:0;}
+.part-label{font-weight:bold;color:#333;cursor:pointer;padding:4px 7px;border-radius:3px;white-space:nowrap;font-size:12px;}
+.part-label.active-part{color:#fff;background:var(--cefr-red);}
+.qnum-btn{width:23px;height:23px;font-size:11px;border:1px solid transparent;color:#333;cursor:pointer;background:none;border-radius:2px;padding:0;}
+.qnum-btn.answered{color:var(--focus-blue);font-weight:bold;border-color:#9bb8e8;background:#f4f8ff;}
+.submit-check{width:34px;height:34px;background:#f0f0f0;border:none;cursor:pointer;font-size:15px;flex-shrink:0;}
+.menu-overlay{position:absolute;inset:0;background:#fff;z-index:40;display:none;flex-direction:column;}
+.menu-overlay.open{display:flex;}
+.menu-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #eee;font-weight:700;}
+.menu-body{padding:20px;max-width:420px;margin:0 auto;width:100%;}
+.menu-item,.option-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #ddd;cursor:pointer;background:#fff;margin-bottom:8px;border-radius:3px;}
+.menu-item.danger{background:var(--cefr-red);color:#fff;border-color:var(--cefr-red);font-weight:700;}
+.results-wrap{padding:24px 32px;overflow-y:auto;height:100%;}
+.results-wrap h1{color:var(--cefr-red);font-size:22px;margin:0 0 6px;}
+.score-box{display:inline-block;border:1px solid #ddd;border-radius:4px;padding:12px 24px;text-align:center;margin:12px 12px 20px 0;}
+.score-box .num{font-size:26px;font-weight:800;color:var(--cefr-red);}
+.score-box .lbl{font-size:11px;color:#666;}
+table.review-table{width:100%;border-collapse:collapse;font-size:13px;}
+table.review-table th,table.review-table td{border:1px solid #ddd;padding:7px 10px;text-align:left;}
+table.review-table th{background:var(--bg-panel);}
+.ok{color:#1a8a3d;font-weight:700;}
+.no{color:var(--cefr-red);font-weight:700;}
+.review-btn{background:var(--cefr-red);color:#fff;border:none;padding:9px 20px;border-radius:3px;cursor:pointer;font-weight:700;margin-right:10px;}
+.restart-btn{background:#111;color:#fff;border:none;padding:9px 20px;border-radius:3px;cursor:pointer;}
+.review-badge{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;}
+.review-badge.ok{background:#e7f6ec;border:1px solid #9dd3ad;}
+.review-badge.no{background:#fff0f0;border:1px solid #e5a5ad;}
+#app.textsize-large .content{font-size:16px;}
+#app.textsize-extralarge .content{font-size:18px;}
+body.contrast-wb #app,body.contrast-wb .content,body.contrast-wb .topbar,body.contrast-wb .bottombar,body.contrast-wb .box-list{background:#000!important;color:#fff!important;}
+body.contrast-yb #app,body.contrast-yb .content,body.contrast-yb .topbar,body.contrast-yb .bottombar,body.contrast-yb .box-list{background:#000!important;color:#f2d70a!important;}
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+<div class="promo-banner" role="banner">
+  <div class="promo-inner">
+    <span class="promo-text">For the authentic tests, join</span>
+    <a class="promo-link" href="https://t.me/akbarov_o2" target="_blank" rel="noopener noreferrer">
+      <span class="promo-icon">▶</span>
+      <span>@akbarov_o2</span>
+    </a>
+  </div>
+</div>
+<div id="app">
+  <div id="screen-test" style="height:100%;display:flex;flex-direction:column;">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="cefr-logo">CEFR</div>
+        <div class="taker-id-block">
+          <div><b>Candidate ID:</b> <span id="taker-id-display"></span></div>
+          <div class="status-line" id="status-line">Ready</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="textsize-btn" title="Text Size" type="button">🔍</button>
+        <button class="icon-btn" id="contrast-btn" title="Contrast" type="button">◐</button>
+        <button class="icon-btn" id="notes-toggle-btn" title="Notes" type="button">✏️</button>
+        <button class="icon-btn" id="hamburger-btn" title="Menu" type="button">☰</button>
+      </div>
+    </div>
+    <div class="main-audio-shell">
+      <div class="main-audio-player">
+        <span class="audio-part-badge" id="audio-part-badge">Part 1</span>
+        <button class="audio-skip" id="audio-back-10" type="button">↶ 10</button>
+        <button class="audio-play-main" id="audio-play-main" type="button">▶</button>
+        <span class="audio-time" id="audio-time">0:00 / 0:00</span>
+        <input class="audio-seek" id="audio-seek" type="range" min="0" max="100" step="0.1" value="0">
+        <button class="audio-icon-btn" id="audio-volume-btn" type="button">🔊</button>
+        <button class="audio-skip" id="audio-forward-10" type="button">10 ↷</button>
+      </div>
+    </div>
+    <div class="main-wrap">
+      <div class="content" id="content"></div>
+      <aside class="notes-panel" id="notes-panel">
+        <div class="notes-panel-title">Quick Notes</div>
+        <input type="text" id="note-input" placeholder="Write a note..." style="width:100%;padding:6px 8px;margin-bottom:8px;">
+        <button type="button" id="add-note-btn" style="width:100%;padding:6px;margin-bottom:12px;cursor:pointer;">Save Note</button>
+        <div id="notes-list"></div>
+      </aside>
+      <div class="menu-overlay" id="menu-overlay">
+        <div class="menu-header">
+          <span>Options</span>
+          <button type="button" id="menu-close-btn" style="background:none;border:none;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <div class="menu-body">
+          <div class="menu-item danger" id="menu-submit-btn"><span>🚀 Submit Test</span><span>›</span></div>
+          <div class="option-row" id="opt-contrast"><span>Contrast (BW / WB / YB)</span><span>Cycle</span></div>
+          <div class="option-row" id="opt-textsize"><span>Text Size (Regular / Large / XL)</span><span>Cycle</span></div>
+        </div>
+      </div>
+      <div class="nav-arrows">
+        <button id="prev-btn" type="button">←</button>
+        <button id="next-btn" type="button">→</button>
+      </div>
+    </div>
+    <div class="bottombar" id="bottombar"></div>
+  </div>
+  <div class="hidden results-wrap" id="screen-results">
+    <h1>CEFR LISTENING (Test 10) — Result</h1>
+    <div style="font-size:13px;color:#666;">Candidate ID: <span id="results-taker-id"></span></div>
+    <div>
+      <div class="score-box"><div class="num" id="score-correct">0</div><div class="lbl">Correct</div></div>
+      <div class="score-box"><div class="num">35</div><div class="lbl">Total</div></div>
+      <div class="score-box"><div class="num" id="score-level">B1</div><div class="lbl">CEFR Level</div></div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="review-table">
+        <thead><tr><th style="width:55px;">Q#</th><th>Your Answer</th><th>Correct Answer</th><th style="width:80px;">Result</th></tr></thead>
+        <tbody id="review-body"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:18px;">
+      <button class="review-btn" id="review-btn" type="button">Review Answers</button>
+      <button class="restart-btn" id="restart-btn" type="button">Restart Test</button>
+    </div>
+  </div>
+</div>
+<audio id="test-audio" preload="metadata" src="https://files.catbox.moe/ijtqbw.mp3"></audio>
+<script>
+(() => {
+"use strict";
+const PART_AUDIOS = {
+  1: "https://files.catbox.moe/ijtqbw.mp3",
+  2: "https://files.catbox.moe/06j2sq.mp3",
+  3: "https://files.catbox.moe/k2jf2a.mp3",
+  4: "https://files.catbox.moe/t5lu9g.mp3",
+  5: "https://files.catbox.moe/b2t3ek.mp3",
+  6: "https://files.catbox.moe/fb1hri.mp3"
+};
+const answerKey = {
+  1: "A",
+  2: "C",
+  3: "C",
+  4: "B",
+  5: "A",
+  6: "C",
+  7: "C",
+  8: "A",
+  9: "1942",
+  10: "copper",
+  11: "plants",
+  12: "rocks",
+  13: "books",
+  14: "tent",
+  15: "B",
+  16: "E",
+  17: "C",
+  18: "A",
+  19: "A",
+  20: "C",
+  21: "H",
+  22: "F",
+  23: "B",
+  24: "B",
+  25: "A",
+  26: "A",
+  27: "B",
+  28: "C",
+  29: "A",
+  30: "magazines",
+  31: "fish",
+  32: "atmosphere",
+  33: "value",
+  34: "list",
+  35: "treatment"
+};
+const acceptedAnswers = {
+  9: ["1942", "nineteen forty-two", "nineteen forty two"],
+  11: ["plants", "plant"],
+  12: ["rocks", "rock"],
+  13: ["books", "book"],
+  30: ["magazines", "magazine"]
+};
+const state = {
+  answers: {},
+  currentPart: 1,
+  takerId: "Candidate",
+  notes: [],
+  reviewMode: false,
+  contrastIndex: 0,
+  textSizeIndex: 0
+};
+const $ = id => document.getElementById(id);
+const show = el => el.classList.remove("hidden");
+const hide = el => el.classList.add("hidden");
+function esc(v){
+  return String(v ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
+}
+function norm(v){
+  return String(v ?? "").trim().toLowerCase().replace(/\s+/g," ");
+}
+function isCorrect(q, userAns){
+  const u = norm(userAns);
+  if (!u) return false;
+  const alts = acceptedAnswers[q] ? acceptedAnswers[q].map(norm) : [norm(answerKey[q])];
+  return alts.includes(u);
+}
+function calcCEFRLevel(score){
+  if (score >= 30) return "C1";
+  if (score >= 21) return "B2";
+  if (score >= 13) return "B1";
+  return "A2";
+}
+function renderBlank(q){
+  const val = esc(state.answers[q] || "");
+  let badge = "";
+  if (state.reviewMode) {
+    const ok = isCorrect(q, state.answers[q]);
+    badge = `<span class="review-badge ${ok ? "ok" : "no"}">${ok ? "✓" : "✗ → " + esc(answerKey[q])}</span>`;
+  }
+  return `<span class="question-block" data-q="${q}" style="display:inline;"><input class="blank" data-q="${q}" value="${val}" placeholder="(${q})" ${state.reviewMode ? "disabled" : ""}>${badge}</span>`;
+}
+function renderMC(q, stem, opts){
+  const cur = state.answers[q] || "";
+  const badge = state.reviewMode
+    ? `<span class="review-badge ${isCorrect(q, cur) ? "ok" : "no"}">${isCorrect(q, cur) ? "✓" : "✗ → " + esc(answerKey[q])}</span>`
+    : "";
+  return `<div class="question-block" data-q="${q}">
+    <div><span class="qnum">${q}</span><b>${esc(stem)}</b>${badge}</div>
+    <div class="mc-opts">${opts.map((o, idx) => {
+      const letCode = String.fromCharCode(65 + idx);
+      return `<label><input type="radio" name="q${q}" value="${letCode}" ${cur === letCode ? "checked" : ""} ${state.reviewMode ? "disabled" : ""}><b>${letCode}.</b> ${esc(o)}</label>`;
+    }).join("")}</div>
+  </div>`;
+}
+function renderSelect(q, label, letters){
+  const cur = state.answers[q] || "";
+  const badge = state.reviewMode
+    ? `<span class="review-badge ${isCorrect(q, cur) ? "ok" : "no"}">${isCorrect(q, cur) ? "✓" : "✗ → " + esc(answerKey[q])}</span>`
+    : "";
+  return `<div class="question-block" data-q="${q}">
+    <span class="qnum">${q}</span>${esc(label)}
+    <select class="blank-select" data-q="${q}" ${state.reviewMode ? "disabled" : ""}>
+      <option value="">--</option>
+      ${letters.map(l => `<option value="${l}" ${cur === l ? "selected" : ""}>${l}</option>`).join("")}
+    </select>${badge}
+  </div>`;
+}
+const audio = $("test-audio");
+const fmt = sec => {
+  if (!isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+};
+function setPartAudio(part, autoPlayIfPlaying = false) {
+  const nextSrc = PART_AUDIOS[part] || "";
+  $("audio-part-badge").textContent = `Part ${part}`;
+  if (!nextSrc) return;
+  const shouldResume = autoPlayIfPlaying && !audio.paused;
+  if (audio.getAttribute("src") !== nextSrc) {
+    audio.pause();
+    audio.src = nextSrc;
+    audio.currentTime = 0;
+    $("audio-time").textContent = "0:00 / 0:00";
+    $("audio-seek").value = 0;
+    audio.load();
+    if (shouldResume) {
+      audio.play().catch(() => { $("status-line").textContent = "Audio could not be played"; });
+    }
+  }
+}
+function renderPart(part){
+  setPartAudio(part, true);
+  const container = $("content");
+  if (part === 1) {
+    container.innerHTML = `
+      <div class="part-banner">
+        <b>PART 1 (Questions 1–8)</b>
+        <div class="instr">You will hear some sentences. You will hear each sentence twice. Choose the correct reply to each sentence (A, B, or C).</div>
+      </div>
+      <div style="background:#f9f9f9;border:1px solid #ddd;padding:10px 14px;margin-bottom:16px;font-size:13px;border-radius:3px;">
+        <b>Example:</b> <i>"What was her name again?"</i><br>
+        0. A) She often does. &nbsp;&nbsp; <b>B) I can't remember it. (Correct)</b> &nbsp;&nbsp; C) Everyone knows her.
+      </div>
+      ${renderMC(1, "Speaker 1", ["I suppose you like it.", "I can't imagine life without it.", "I don't eat meat."])}
+      ${renderMC(2, "Speaker 2", ["All of them.", "I am from London but I live in Paris.", "I study here."])}
+      ${renderMC(3, "Speaker 3", ["Let's go to museum.", "I should take an exam.", "I can give you advice about this."])}
+      ${renderMC(4, "Speaker 4", ["My father loves fast food.", "Do you want to meet with my family", "I would like to try them."])}
+      ${renderMC(5, "Speaker 5", ["I think they aren't.", "Which is the most delicious one?", "I went there yesterday."])}
+      ${renderMC(6, "Speaker 6", ["Are you a lazy person ?", "You should read instruction.", "My friend is ill today."])}
+      ${renderMC(7, "Speaker 7", ["My uncle lives in London.", "I am a bus driver in my city.", "Cheaper is convenient for me."])}
+      ${renderMC(8, "Speaker 8", ["Can you knock the door again?", "I am not having any thanks.", "I do my homework early."])}`;
+  } else if (part === 2) {
+    container.innerHTML = `
+      <div class="part-banner">
+        <b>PART 2 (Questions 9–14)</b>
+        <div class="instr">You will hear an announcement about a train trip through a desert. Write ONE WORD and/or a NUMBER for each answer.</div>
+      </div>
+      <h3 style="margin:6px 0 14px;color:#222;">Desert Train Trip</h3>
+      <div class="question-block"><span class="qnum">9</span>The year the train produced is ${renderBlank(9)}</div>
+      <div class="question-block"><span class="qnum">10</span>In the past, Oldsville had an important ${renderBlank(10)} industry.</div>
+      <div class="question-block"><span class="qnum">11</span>Passengers can see pretty desert ${renderBlank(11)} close to the train.</div>
+      <div class="question-block"><span class="qnum">12</span>There are some attractive huge ${renderBlank(12)} to see under an old bridge.</div>
+      <div class="question-block"><span class="qnum">13</span>In a small store on the train, ${renderBlank(13)} are on sale.</div>
+      <div class="question-block"><span class="qnum">14</span>Today, refreshments will be for sale in a ${renderBlank(14)} instead of from a machine.</div>`;
+  } else if (part === 3) {
+    container.innerHTML = `
+      <div class="part-banner">
+        <b>PART 3 (Questions 15–18)</b>
+        <div class="instr">You will hear some people talking about competitions. For questions 15–18, choose from the list (A–F) which statement applies to each person. Use the letters only once. There are TWO EXTRA letters which you do not need to use.</div>
+      </div>
+      <div class="box-list">
+        <b>A)</b> I was noticed for my fashion sense.<br>
+        <b>B)</b> I won an athletics trophy.<br>
+        <b>C)</b> I could have won an academic award.<br>
+        <b>D)</b> I won a new car.<br>
+        <b>E)</b> I won something on the radio.<br>
+        <b>F)</b> I won an international trophy.
+      </div>
+      ${renderSelect(15, "Speaker 1:", ["A","B","C","D","E","F"])}
+      ${renderSelect(16, "Speaker 2:", ["A","B","C","D","E","F"])}
+      ${renderSelect(17, "Speaker 3:", ["A","B","C","D","E","F"])}
+      ${renderSelect(18, "Speaker 4:", ["A","B","C","D","E","F"])}`;
+  } else if (part === 4) {
+    container.innerHTML = `
+      <div class="part-banner">
+        <b>PART 4 (Questions 19–23)</b>
+        <div class="instr">You will hear someone giving a talk. Label the places (19–23) on the map (A–H). There are THREE extra options which you do not need to use.</div>
+      </div>
+      <div class="map-wrap">
+        <div style="font-weight:bold;font-size:13px;margin-bottom:8px;text-align:center;">Forest Lake Campsite — Map</div>
+        <svg viewBox="0 0 540 310" style="width:100%;height:auto;border:1px solid #bbb;background:#eef3ec;">
+          <path d="M180,65 Q250,40 330,70 Q365,115 310,145 Q240,165 175,130 Q150,95 180,65 Z" fill="#b8ddf0" stroke="#5b9bd5" stroke-width="2"/>
+          <text x="235" y="108" font-size="13" fill="#235a8c" font-weight="bold">Forest Lake</text>
+          <rect x="20" y="255" width="500" height="16" fill="#d9d9d9" stroke="#999"/>
+          <text x="205" y="267" font-size="11" font-weight="bold" fill="#222">Forest Lake Campsite</text>
+          <rect x="135" y="165" width="14" height="90" fill="#d9d9d9" stroke="#999"/>
+          <rect x="365" y="165" width="14" height="90" fill="#d9d9d9" stroke="#999"/>
+          <rect x="135" y="165" width="244" height="14" fill="#d9d9d9" stroke="#999"/>
+          <path d="M135,172 L65,120 L75,110 L145,165 Z" fill="#d9d9d9" stroke="#999"/>
+          <text x="72" y="142" font-size="10" fill="#222" transform="rotate(35 72,142)">Lakeside Drive</text>
+          <rect x="40" y="30" width="75" height="45" fill="#fff" stroke="#333" stroke-width="1.5"/>
+          <text x="72" y="57" font-size="14" font-weight="bold">H</text>
+          <rect x="45" y="195" width="65" height="45" fill="#fff" stroke="#333" stroke-width="1.5"/>
+          <text x="72" y="222" font-size="14" font-weight="bold">D</text>
+          <rect x="160" y="185" width="45" height="35" fill="#fff" stroke="#333" stroke-width="1.5"/>
+          <text x="177" y="207" font-size="14" font-weight="bold">F</text>
+          <rect x="235" y="185" width="65" height="35" fill="#e8e8e8" stroke="#333" stroke-width="1.5"/>
+          <text x="242" y="201" font-size="9" font-weight="bold">Community</text>
+          <text x="258" y="212" font-size="9" font-weight="bold">hall</text>
+          <rect x="315" y="185" width="42" height="28" fill="#fff" stroke="#333" stroke-width="1.5"/>
+          <text x="331" y="204" font-size="13" font-weight="bold">C</text>
+          <rect x="315" y="220" width="42" height="28" fill="#fff" stroke="#333" stroke-width="1.5"/>
+          <text x="331" y="239" font-size="13" font-weight="bold">A</text>
+          <rect x="395" y="35" width="70" height="45" fill="#fff" stroke="#333" stroke-width="1.5"/>
+          <text x="424" y="62" font-size="14" font-weight="bold">G</text>
+          <rect x="395" y="145" width="70" height="35" fill="#fff" stroke="#333" stroke-width="1.5"/>
+          <text x="425" y="167" font-size="14" font-weight="bold">E</text>
+          <rect x="395" y="190" width="70" height="32" fill="#fff" stroke="#333" stroke-width="1.5"/>
+          <text x="425" y="211" font-size="14" font-weight="bold">B</text>
+          <rect x="395" y="228" width="70" height="22" fill="#e8e8e8" stroke="#333" stroke-width="1.5"/>
+          <text x="412" y="243" font-size="10" font-weight="bold">Car park</text>
+          <polygon points="430,95 422,120 438,120" fill="#4f7942"/>
+          <polygon points="415,105 407,130 423,130" fill="#4f7942"/>
+          <polygon points="445,105 437,130 453,130" fill="#4f7942"/>
+          <polygon points="220,228 212,248 228,248" fill="#4f7942"/>
+          <polygon points="255,228 247,248 263,248" fill="#4f7942"/>
+        </svg>
+      </div>
+      ${renderSelect(19, "Toilet block:", ["A","B","C","D","E","F","G","H"])}
+      ${renderSelect(20, "Shower block:", ["A","B","C","D","E","F","G","H"])}
+      ${renderSelect(21, "Cabins:", ["A","B","C","D","E","F","G","H"])}
+      ${renderSelect(22, "Barbecue area:", ["A","B","C","D","E","F","G","H"])}
+      ${renderSelect(23, "Bike trail:", ["A","B","C","D","E","F","G","H"])}`;
+  } else if (part === 5) {
+    container.innerHTML = `
+      <div class="part-banner">
+        <b>PART 5 (Questions 24–29)</b>
+        <div class="instr">You will hear three extracts. Choose the correct answer (A, B or C) for each question (24–29). There are TWO questions for each extract.</div>
+      </div>
+      <div class="extract-header">Extract 1</div>
+      ${renderMC(24, "What does she say about Llamas?", ["They don't need saving.", "They were valuable.", "They are complicated animals."])}
+      ${renderMC(25, "Why did people buy Llamas?", ["Because they were exotic.", "Because nobody had seen them.", "Because they were useful."])}
+      <div class="extract-header">Extract 2</div>
+      ${renderMC(26, "The author's family", ["had been to the same school.", "hated their time at the school.", "received a poor education at the school."])}
+      ${renderMC(27, "The other boys at the school", ["also hated following the rules", "didn't seem to mind the routine.", "were very happy."])}
+      <div class="extract-header">Extract 3</div>
+      ${renderMC(28, "What does the speaker say about the term product?", ["It should be applied only to manufactured goods.", "The general public often misunderstand it.", "The way it is used has changed."])}
+      ${renderMC(29, "According to the speaker, it is becoming more common for people to", ["apply for jobs as if they have something to sell.", "place adverts when they are looking for a job.", "identify similarities between themselves and various products."])}`;
+  } else {
+    container.innerHTML = `
+      <div class="part-banner">
+        <b>PART 6 (Questions 30–35)</b>
+        <div class="instr">You will hear a talk given by Norma Tainton, a journalist who writes reviews of restaurants. For questions 30–35, complete the sentences. Write NO MORE THAN ONE WORD for each answer.</div>
+      </div>
+      <h3 style="margin:6px 0 14px;color:#222;">Food Writer</h3>
+      <div class="question-block"><span class="qnum">30</span>Norma's reviews appear in newspapers and ${renderBlank(30)}</div>
+      <div class="question-block"><span class="qnum">31</span>The type of food which Norma especially likes eating is ${renderBlank(31)}</div>
+      <div class="question-block"><span class="qnum">32</span>Generally, Norma depends on her guests for information about the ${renderBlank(32)}</div>
+      <div class="question-block"><span class="qnum">33</span>When considering prices, she is keen that her readers get ${renderBlank(33)}</div>
+      <div class="question-block"><span class="qnum">34</span>Norma prefers to avoid making a ${renderBlank(34)}</div>
+      <div class="question-block"><span class="qnum">35</span>Norma denies that she gets special ${renderBlank(35)} when she goes to a restaurant.</div>`;
+  }
+  bindQuestionEvents();
+  renderBottomBar();
+  $("prev-btn").disabled = part <= 1;
+  $("next-btn").disabled = part >= 6;
+}
+function bindQuestionEvents(){
+  document.querySelectorAll("#content input.blank, #content select.blank-select").forEach(el => {
+    const sync = () => {
+      state.answers[Number(el.dataset.q)] = el.value;
+      updateNavButtons();
+    };
+    el.addEventListener("input", sync);
+    el.addEventListener("change", sync);
+  });
+  document.querySelectorAll("#content input[type='radio']").forEach(r => {
+    r.addEventListener("change", () => {
+      const q = Number(r.name.slice(1));
+      state.answers[q] = r.value;
+      updateNavButtons();
+    });
+  });
+}
+function getPartForQuestion(q){
+  if (q <= 8) return 1;
+  if (q <= 14) return 2;
+  if (q <= 18) return 3;
+  if (q <= 23) return 4;
+  if (q <= 29) return 5;
+  return 6;
+}
+function renderBottomBar(){
+  const ranges = [[1,8],[9,14],[15,18],[19,23],[24,29],[30,35]];
+  $("bottombar").innerHTML = ranges.map(([s,e], idx) => {
+    const p = idx + 1;
+    let nums = "";
+    for (let q = s; q <= e; q++) {
+      const ans = state.answers[q] ? "answered" : "";
+      nums += `<button type="button" class="qnum-btn ${ans}" data-jump="${q}">${q}</button>`;
+    }
+    return `<div class="part-nav-group">
+      <span class="part-label ${state.currentPart === p ? "active-part" : ""}" data-part="${p}">Part ${p}</span>
+      ${nums}
+    </div>`;
+  }).join("") + `<button type="button" class="submit-check" id="bottom-submit-btn" title="Submit">✓</button>`;
+  document.querySelectorAll(".part-label").forEach(el => {
+    el.addEventListener("click", () => {
+      state.currentPart = Number(el.dataset.part);
+      renderPart(state.currentPart);
+    });
+  });
+  document.querySelectorAll(".qnum-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const q = Number(btn.dataset.jump);
+      const targetPart = getPartForQuestion(q);
+      if (state.currentPart !== targetPart) {
+        state.currentPart = targetPart;
+        renderPart(targetPart);
+      }
+      const targetEl = document.querySelector(`.question-block[data-q="${q}"]`);
+      if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+  $("bottom-submit-btn").addEventListener("click", submitTest);
+}
+function updateNavButtons(){
+  document.querySelectorAll(".qnum-btn").forEach(btn => {
+    const q = Number(btn.dataset.jump);
+    btn.classList.toggle("answered", Boolean(state.answers[q]));
+  });
+}
+function submitTest(){
+  audio.pause();
+  let correct = 0;
+  const tbody = $("review-body");
+  tbody.innerHTML = "";
+  for (let q = 1; q <= 35; q++) {
+    const userVal = state.answers[q] || "";
+    const ok = isCorrect(q, userVal);
+    if (ok) correct++;
+    tbody.innerHTML += `<tr>
+      <td><b>${q}</b></td>
+      <td>${esc(userVal || "—")}</td>
+      <td>${esc(answerKey[q])}</td>
+      <td class="${ok ? "ok" : "no"}">${ok ? "Correct" : "Wrong"}</td>
+    </tr>`;
+  }
+  $("results-taker-id").textContent = state.takerId;
+  $("score-correct").textContent = correct;
+  $("score-level").textContent = calcCEFRLevel(correct);
+  hide($("screen-test"));
+  show($("screen-results"));
+}
+$("taker-id-display").textContent = state.takerId;
+renderPart(1);
+$("prev-btn").addEventListener("click", () => {
+  if (state.currentPart > 1) {
+    state.currentPart--;
+    renderPart(state.currentPart);
+  }
+});
+$("next-btn").addEventListener("click", () => {
+  if (state.currentPart < 6) {
+    state.currentPart++;
+    renderPart(state.currentPart);
+  }
+});
+$("audio-play-main").addEventListener("click", () => {
+  if (!audio.getAttribute("src")) setPartAudio(state.currentPart, false);
+  if (audio.paused) {
+    audio.play().catch(() => { $("status-line").textContent = "Audio could not be played"; });
+  } else {
+    audio.pause();
+  }
+});
+audio.addEventListener("play", () => {
+  $("audio-play-main").textContent = "❚❚";
+  $("status-line").textContent = `Playing Part ${state.currentPart} audio...`;
+});
+audio.addEventListener("pause", () => {
+  $("audio-play-main").textContent = "▶";
+  $("status-line").textContent = "Audio paused";
+});
+audio.addEventListener("timeupdate", () => {
+  $("audio-time").textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+  if (audio.duration) $("audio-seek").value = (audio.currentTime / audio.duration) * 100;
+});
+$("audio-seek").addEventListener("input", () => {
+  if (audio.duration) audio.currentTime = ($("audio-seek").value / 100) * audio.duration;
+});
+$("audio-back-10").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+$("audio-forward-10").addEventListener("click", () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
+$("audio-volume-btn").addEventListener("click", () => {
+  audio.muted = !audio.muted;
+  $("audio-volume-btn").textContent = audio.muted ? "🔇" : "🔊";
+});
+$("notes-toggle-btn").addEventListener("click", () => {
+  $("notes-panel").classList.toggle("open");
+});
+$("add-note-btn").addEventListener("click", () => {
+  const txt = $("note-input").value.trim();
+  if (!txt) return;
+  state.notes.push(txt);
+  $("note-input").value = "";
+  $("notes-list").innerHTML = state.notes.map(n => `<div class="note-entry">${esc(n)}</div>`).join("");
+});
+$("hamburger-btn").addEventListener("click", () => $("menu-overlay").classList.add("open"));
+$("menu-close-btn").addEventListener("click", () => $("menu-overlay").classList.remove("open"));
+$("menu-submit-btn").addEventListener("click", () => {
+  $("menu-overlay").classList.remove("open");
+  submitTest();
+});
+const contrasts = ["", "contrast-wb", "contrast-yb"];
+const cycleContrast = () => {
+  document.body.classList.remove(...contrasts.filter(Boolean));
+  state.contrastIndex = (state.contrastIndex + 1) % contrasts.length;
+  if (contrasts[state.contrastIndex]) document.body.classList.add(contrasts[state.contrastIndex]);
+};
+$("contrast-btn").addEventListener("click", cycleContrast);
+$("opt-contrast").addEventListener("click", cycleContrast);
+const sizes = ["", "textsize-large", "textsize-extralarge"];
+const cycleSize = () => {
+  const app = $("app");
+  app.classList.remove(...sizes.filter(Boolean));
+  state.textSizeIndex = (state.textSizeIndex + 1) % sizes.length;
+  if (sizes[state.textSizeIndex]) app.classList.add(sizes[state.textSizeIndex]);
+};
+$("textsize-btn").addEventListener("click", cycleSize);
+$("opt-textsize").addEventListener("click", cycleSize);
+$("review-btn").addEventListener("click", () => {
+  state.reviewMode = true;
+  hide($("screen-results"));
+  show($("screen-test"));
+  renderPart(state.currentPart);
+});
+$("restart-btn").addEventListener("click", () => {
+  state.answers = {};
+  state.currentPart = 1;
+  state.reviewMode = false;
+  setPartAudio(1, false);
+  audio.currentTime = 0;
+  hide($("screen-results"));
+  show($("screen-test"));
+  renderPart(1);
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="LevelUp — Listening, Reading, Writing va Speaking bo‘limlari bo‘yicha onlayn mashq testlari to‘plami.">
+<meta name="robots" content="index, follow">
+<title>LevelUp – Practice Books &amp; Online Tests</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100dvh;font-family:Arial,sans-serif;font-size:14px;color:#1f2937;background:#f8fafc}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#1d3557}
+.brand-badge{background:#c8102e;color:#fff;font-size:12px;font-weight:800;padding:4px 9px;border-radius:6px;letter-spacing:1px}
+.book-nav{display:flex;gap:6px;flex-wrap:wrap}
+.book-pill{padding:6px 12px;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;transition:.15s}
+.book-pill:hover{border-color:#1d3557;color:#1d3557;background:#f1f5f9}
+
+/* MAIN */
+.container{max-width:1440px;margin:0 auto;padding:24px 20px 64px}
+.hero-note{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px 20px;margin-bottom:24px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.hero-note h1{font-size:20px;font-weight:800;color:#1d3557;margin-bottom:4px}
+.hero-note p{font-size:13px;color:#475569;line-height:1.5}
+.books-list{display:flex;flex-direction:column;gap:44px}
+.book-section{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(15,23,42,.04);scroll-margin-top:76px}
+.book-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #f1f5f9}
+.book-title{font-size:21px;font-weight:800}
+.book-title.red{color:#c8102e}
+.book-title.navy{color:#1d3557}
+.book-meta{font-size:12px;color:#64748b;font-weight:600}
+
+/* 10 TA TEST GRID */
+.tests-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.test-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.test-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.07);border-color:#cbd5e1;background:#fff}
+.test-card-title{font-size:15px;font-weight:800;color:#0f172a;display:flex;align-items:center;justify-content:space-between}
+.skill-list{display:flex;flex-direction:column;gap:7px}
+.skill-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;background:#fff;color:#1e293b;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:.14s}
+.skill-btn:hover{border-color:#c8102e;color:#c8102e;background:#fff5f6}
+.skill-btn.locked{opacity:.8;background:#f8fafc;font-weight:600;color:#475569}
+.skill-btn.locked:hover{border-color:#cbd5e1;color:#334155;background:#f1f5f9}
+.status-wrap{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#64748b;flex-shrink:0}
+.status-wrap.ready-label{color:#15803d}
+.status-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.status-dot.ready{background:#16a34a}
+.status-dot.empty{background:#cbd5e1}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:12px;padding:24px;max-width:440px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,.22);text-align:center}
+.modal-box h3{font-size:18px;font-weight:800;color:#1d3557;margin-bottom:8px}
+.modal-box p{font-size:14px;color:#475569;line-height:1.55;margin-bottom:14px}
+.path-chip{display:block;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;font-family:Consolas,monospace;font-size:12px;color:#0f172a;margin-bottom:18px;word-break:break-all;text-align:left}
+.modal-close{background:#c8102e;color:#fff;border:none;border-radius:6px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;width:100%}
+
+@media(max-width:1200px){
+  .tests-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .topbar{padding:10px 14px}
+  .book-nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .book-pill{flex:0 0 auto}
+  .container{padding:14px 12px 48px}
+  .book-section{padding:14px;border-radius:12px}
+  .book-title{font-size:18px}
+  .tests-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .test-card{padding:11px}
+  .skill-btn{padding:7px 9px;font-size:12px}
+}
+@media(max-width:420px){
+  .tests-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">LEVELUP</span>
+    <span>Practice Books</span>
+  </div>
+  <nav class="book-nav" id="bookNav"></nav>
+</header>
+
+<main class="container">
+  <section class="hero-note">
+    <h1>LevelUp — Onlayn Mashq Kitoblari</h1>
+    <p>Listening, Reading, Writing va Speaking bo‘limlari bo‘yicha bosqichma-bosqich tayyorlanish platformasi.</p>
+  </section>
+  <div class="books-list" id="booksList"></div>
+</main>
+
+<div class="modal" id="emptyModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Test joylanishi kutilmoqda</h3>
+    <p id="modalMsg">Test joylanishi kutilmoqda.</p>
+    <code class="path-chip" id="modalPath"></code>
+    <button type="button" class="modal-close" id="modalCloseBtn">Yopish</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const TOTAL_BOOKS = 8;
+  const TESTS_PER_BOOK = 10;
+
+  // true bo'lsa: bir testda Listening yoki Reading tayyor bo'lsa,
+  // shu testdagi Listening ham, Reading ham birdan yashil yonadi va ishlaydi.
+  const AUTO_PAIR_LR = true;
+
+  const SKILLS = [
+    { key: "listening", label: "Listening" },
+    { key: "reading",   label: "Reading" },
+    { key: "writing",   label: "Writing" },
+    { key: "speaking",  label: "Speaking" }
+  ];
+
+  // Tayyor test fayllari ro'yxati
+  const RAW_READY_TESTS = [
+    "tests/book-1/test-1/listening.html",
+    "tests/book-1/test-1/reading.html",
+    "tests/book-1/test-2/listening.html",
+    "tests/book-1/test-2/reading.html",
+    "tests/book-1/test-3/listening.html",
+    "tests/book-1/test-3/reading.html",
+    "tests/book-2/test-1/listening.html",
+    "tests/book-2/test-1/reading.html"
+  ];
+
+  const READY_TESTS = new Set(
+    RAW_READY_TESTS.map(p => p.trim().replace(/\\/g, "/"))
+  );
+
+  function getStandardPath(bookNum, testNum, skillKey) {
+    return `tests/book-${bookNum}/test-${testNum}/${skillKey}.html`;
+  }
+
+  function isSkillReady(bookNum, testNum, skillKey) {
+    const ownPath = getStandardPath(bookNum, testNum, skillKey);
+    if (READY_TESTS.has(ownPath)) return true;
+
+    if (AUTO_PAIR_LR && (skillKey === "listening" || skillKey === "reading")) {
+      const lPath = getStandardPath(bookNum, testNum, "listening");
+      const rPath = getStandardPath(bookNum, testNum, "reading");
+      return READY_TESTS.has(lPath) || READY_TESTS.has(rPath);
+    }
+
+    return false;
+  }
+
+  function getTestFilePath(bookNum, testNum, skillKey) {
+    const ownPath = getStandardPath(bookNum, testNum, skillKey);
+    if (READY_TESTS.has(ownPath)) return ownPath;
+
+    if (AUTO_PAIR_LR && (skillKey === "listening" || skillKey === "reading")) {
+      const lPath = getStandardPath(bookNum, testNum, "listening");
+      const rPath = getStandardPath(bookNum, testNum, "reading");
+      if (READY_TESTS.has(lPath)) return lPath;
+      if (READY_TESTS.has(rPath)) return rPath;
+    }
+
+    return ownPath;
+  }
+
+  const BOOKS = Array.from({ length: TOTAL_BOOKS }, (_, bIdx) => {
+    const num = bIdx + 1;
+    return {
+      id: `book-${num}`,
+      title: `Book ${num}`,
+      colorClass: num % 2 === 1 ? "red" : "navy",
+      tests: Array.from({ length: TESTS_PER_BOOK }, (_, tIdx) => tIdx + 1)
+    };
+  });
+
+  function createSkillButton(path, label, skillName, isReady) {
+    return `
+      <a class="skill-btn ${isReady ? "" : "locked"}"
+         data-path="${path}"
+         data-label="${label}"
+         data-ready="${isReady ? "1" : "0"}"
+         href="${isReady ? path : "#"}">
+        <span>${skillName}</span>
+        <span class="status-wrap ${isReady ? "ready-label" : ""}" title="${isReady ? "Tayyor" : "Kutilmoqda"}">
+          <span class="status-text">${isReady ? "Tayyor" : "Kutilmoqda"}</span>
+          <span class="status-dot ${isReady ? "ready" : "empty"}"></span>
+        </span>
+      </a>
+    `;
+  }
+
+  function renderCatalog() {
+    const nav = document.getElementById("bookNav");
+    const list = document.getElementById("booksList");
+
+    nav.innerHTML = BOOKS.map(b =>
+      `<a class="book-pill" href="#${b.id}">${b.title}</a>`
+    ).join("");
+
+    list.innerHTML = BOOKS.map((book, bIdx) => {
+      const bookNum = bIdx + 1;
+      return `
+        <section class="book-section" id="${book.id}">
+          <div class="book-header">
+            <h2 class="book-title ${book.colorClass}">${book.title}</h2>
+            <span class="book-meta">${TESTS_PER_BOOK} ta test · Listening, Reading, Writing &amp; Speaking</span>
+          </div>
+          <div class="tests-grid">
+            ${book.tests.map(testNum => `
+              <div class="test-card">
+                <div class="test-card-title">
+                  <span>Test ${testNum}</span>
+                </div>
+                <div class="skill-list">
+                  ${SKILLS.map(skill => {
+                    const isReady = isSkillReady(bookNum, testNum, skill.key);
+                    const filePath = getTestFilePath(bookNum, testNum, skill.key);
+                    return createSkillButton(
+                      filePath,
+                      `${book.title} · Test ${testNum} · ${skill.label}`,
+                      skill.label,
+                      isReady
+                    );
+                  }).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }).join("");
+  }
+
+  function closeModal() {
+    document.getElementById("emptyModal").classList.remove("open");
+  }
+
+  document.getElementById("booksList").addEventListener("click", (event) => {
+    const link = event.target.closest(".skill-btn");
+    if (!link) return;
+
+    if (link.dataset.ready === "1") {
+      return;
+    }
+
+    event.preventDefault();
+    document.getElementById("modalTitle").textContent = link.dataset.label;
+    document.getElementById("modalMsg").textContent = "Test joylanishi kutilmoqda.";
+    document.getElementById("modalPath").textContent = link.dataset.path;
+    document.getElementById("emptyModal").classList.add("open");
+  });
+
+  document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+  document.getElementById("emptyModal").addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+
+  renderCatalog();
+})();
+</script>
+</body>
+</html>

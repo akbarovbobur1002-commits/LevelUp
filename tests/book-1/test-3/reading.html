@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEFR Reading – Test 1 (Parts 1–5)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:Arial,sans-serif;font-size:14px;color:#222;background:#fff;overflow:hidden}
+body{display:flex;flex-direction:column}
+.promo-bar{width:100%;background:#1d3557;border-bottom:1px solid #17304d;flex-shrink:0;padding:7px 18px;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:12.5px}
+.promo-bar a{color:#ffd166;font-weight:700;text-decoration:none}
+.promo-bar a:hover{text-decoration:underline}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;border-bottom:2px solid #ddd;background:#fff;flex-shrink:0}
+.topbar-left{display:flex;align-items:center}
+.topbar-logo{background:#c8102e;color:#fff;font-weight:900;font-size:19px;padding:4px 9px;letter-spacing:2px}
+.tid{font-size:13px;color:#444;margin-left:12px;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.timer{display:flex;align-items:center;gap:7px;border:1px solid #ccc;border-radius:3px;padding:5px 14px;font-size:15px;font-weight:700;color:#222;background:#f7f7f7}
+.timer svg{width:17px;height:17px}
+.submit-btn{background:#c8102e;color:#fff;border:none;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px}
+.submit-btn:hover{background:#a80e26}
+.part-hdr{background:#f5f5f5;padding:10px 18px;border-bottom:1px solid #ccc;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.part-hdr strong{display:block;font-size:14px}
+.part-hdr span{font-size:13px;color:#555}
+.part-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.part-tab{padding:5px 11px;border:1px solid #bbb;background:#fff;border-radius:3px;font-size:12px;font-weight:700;cursor:pointer;color:#333}
+.part-tab.active{background:#c8102e;color:#fff;border-color:#c8102e}
+.split{display:flex;flex:1;overflow:hidden}
+.left{width:52%;min-width:280px;overflow-y:auto;padding:26px 32px;line-height:1.78;font-size:14px;flex-shrink:0}
+.left h2{font-size:20px;font-weight:700;margin-bottom:14px;line-height:1.4;text-align:center}
+.left p{margin-bottom:12px;text-align:justify}
+.paragraph-block{margin:0 0 18px;scroll-margin-top:18px}
+.left .paragraph-block p{margin-bottom:0}
+.para-label{font-weight:800;color:#1d3557;margin-right:6px}
+.handle{width:9px;flex-shrink:0;background:#e0e0e0;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;display:flex;align-items:center;justify-content:center}
+.handle::after{content:'⋮';font-size:18px;color:#bbb;pointer-events:none}
+.handle:hover,.handle.active{background:#c8102e}
+.handle:hover::after,.handle.active::after{color:#fff}
+.right{flex:1;min-width:300px;overflow-y:auto;padding:22px 26px}
+.right h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.instr{font-size:13px;color:#333;line-height:1.55;margin-bottom:18px;padding:10px 14px;background:#fafaf8;border-left:3px solid #c8102e}
+.qblock{margin-bottom:14px;scroll-margin-top:20px}
+.match-row{display:grid;grid-template-columns:48px minmax(0,1fr) 150px;align-items:stretch;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff}
+.match-row .qnum{min-height:54px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.match-row .person{padding:10px 12px;font-weight:600;line-height:1.45;display:flex;align-items:center}
+.q-select{font-size:13px;border:1.5px solid #ccc;border-radius:3px;padding:6px 8px;outline:none;cursor:pointer;background:#fff;align-self:center;margin:8px;font-weight:600}
+.q-select:focus{border-color:#c8102e}
+.summary-box{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2.15;margin-bottom:22px}
+.summary-box p{margin-bottom:12px}
+.summary-box p:last-child{margin-bottom:0}
+.word-input{width:140px;border:1.5px solid #ccc;border-radius:3px;padding:4px 8px;outline:none;font-size:14px;text-align:center;background:#fff;margin:0 4px;vertical-align:middle}
+.word-input:focus{border-color:#c8102e}
+.inline-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #888;border-radius:2px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 3px;background:#eef3f9}
+.mcq-card{border:1px solid #c7c7c7;border-radius:4px;background:#fff;margin-bottom:16px;overflow:hidden;scroll-margin-top:20px}
+.mcq-title{padding:11px 14px;background:#fafafa;border-bottom:1px solid #e1e1e1;font-weight:700;line-height:1.45}
+.mcq-options{padding:8px 10px 10px}
+.mcq-opt{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;margin:6px 0;padding:8px 10px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:.12s;font-size:13px;line-height:1.45;user-select:none}
+.mcq-opt:hover{border-color:#888;background:#f7f7f7}
+.mcq-opt .letter{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #999;border-radius:2px;background:#fff;font-weight:800}
+.mcq-opt.selected{border-color:#c8102e;background:#fff4f4}
+.mcq-opt.selected .letter{border-color:#c8102e;color:#c8102e;background:#fff}
+.bot{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-top:1px solid #ccc;background:#fff;flex-shrink:0}
+.bot-left{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.plabel{font-size:13px;font-weight:700;color:#333;margin-right:6px}
+.dot{width:23px;height:23px;border:1.5px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;cursor:pointer;border-radius:2px;color:#555;background:#fff;transition:all .15s}
+.dot:hover{background:#f0f0f0;border-color:#888}
+.dot.ans{background:#555;color:#fff;border-color:#555}
+.dot.cur{border:2.5px solid #c8102e!important;color:#c8102e!important;background:#fff!important}
+.navbtns{display:flex;gap:8px}
+.nav{width:44px;height:38px;background:#555;color:#fff;border:none;font-size:20px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:#333} .nav:disabled{background:#ccc;cursor:not-allowed}
+.hl-yellow{background:#fff176;border-radius:2px}
+.hl-note{background:#b3e5fc;border-radius:2px;position:relative}
+.hl-note::after{content:attr(data-note);display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#333;color:#fff;font-size:12px;line-height:1.45;padding:6px 10px;border-radius:4px;white-space:pre-wrap;max-width:240px;z-index:600;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.hl-note:hover::after{display:block}
+.ctx-menu{position:fixed;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:8999;min-width:140px;overflow:hidden;display:none}
+.ctx-menu.show{display:block}
+.ctx-item{padding:10px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;user-select:none}
+.ctx-item:hover{background:#f5f5f5} .ctx-sep{height:1px;background:#eee}
+.note-dialog{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9500;display:none;align-items:center;justify-content:center}
+.note-dialog.show{display:flex}
+.note-box{background:#fff;border-radius:4px;padding:22px 24px;width:340px;max-width:92vw;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+.note-box h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.note-box textarea{width:100%;height:90px;border:1px solid #ccc;border-radius:3px;padding:8px;font-size:13px;font-family:Arial,sans-serif;resize:none;outline:none}
+.note-btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.note-btns button{padding:7px 18px;border:none;border-radius:2px;font-size:13px;cursor:pointer;font-weight:600}
+.note-save{background:#c8102e;color:#fff} .note-cancel{background:#eee;color:#333}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:7000;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.revbox{background:#fff;border-radius:4px;padding:28px 32px;max-width:760px;width:93%;max-height:86vh;overflow-y:auto}
+.revbox h2{font-size:18px;font-weight:700;color:#c8102e;margin-bottom:18px}
+.scorecard{background:#f9f9f6;border:1px solid #ccc;padding:16px 20px;border-radius:3px;margin-bottom:20px}
+.band{font-size:44px;font-weight:900;color:#c8102e}
+.ritem{margin-bottom:12px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:3px;font-size:13px}
+.ritem .rlabel{font-size:11px;font-weight:700;text-transform:uppercase;color:#999;margin-bottom:4px}
+.ok-lbl{color:#28a745;font-weight:700} .bad-lbl{color:#c8102e;font-weight:700}
+.explain-box{margin-top:9px;padding:10px 12px;background:#f7f9fb;border-left:3px solid #1d3557;border-radius:2px;line-height:1.55;color:#333}
+.explain-box b{color:#1d3557}
+.close-btn{background:#c8102e;color:#fff;border:none;padding:10px 28px;font-size:14px;cursor:pointer;border-radius:2px;margin-top:16px;font-weight:700}
+@media(max-width:760px){
+  .topbar{padding:0 8px} .tid{display:none} .topbar-right{gap:6px} .timer{padding:5px 8px} .submit-btn{padding:8px 10px}
+  .split{display:block;overflow-y:auto} .left,.right{width:100%!important;min-width:0!important;overflow:visible;padding:18px} .handle{display:none}
+  .bot{padding:7px 8px} .dot{width:20px;height:20px;font-size:8px} .match-row{grid-template-columns:42px minmax(0,1fr) 115px}
+}
+</style>
+</head>
+<body>
+<div class="promo-bar">
+  <span>CEFR Reading – Test 1 (Parts 1–5)</span>
+  <a href="https://t.me/akbarov_oo2" target="_blank" rel="noopener noreferrer">@akbarov_oo2</a>
+</div>
+<div class="topbar">
+  <div class="topbar-left"><div class="topbar-logo">CEFR</div><span class="tid" id="tidDisplay">Test taker ID: STUDENT</span></div>
+  <div class="topbar-right">
+    <div class="timer" id="timerBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span id="timerTxt">00:00</span></div>
+    <button class="submit-btn" onclick="openReview()">Check Answers</button>
+  </div>
+</div>
+<div class="part-hdr">
+  <div>
+    <strong id="partTitle">TEST 1 – PART 1 (Questions 1–6)</strong>
+    <span id="partSub">Read the text. Fill in each gap with ONE word. You must use a word which is somewhere in the rest of the text.</span>
+  </div>
+  <div class="part-tabs">
+    <button class="part-tab active" id="tab1" onclick="switchPart(1)">Part 1 (1–6)</button>
+    <button class="part-tab" id="tab2" onclick="switchPart(2)">Part 2 (7–14)</button>
+    <button class="part-tab" id="tab3" onclick="switchPart(3)">Part 3 (15–20)</button>
+    <button class="part-tab" id="tab4" onclick="switchPart(4)">Part 4 (21–29)</button>
+    <button class="part-tab" id="tab5" onclick="switchPart(5)">Part 5 (30–35)</button>
+  </div>
+</div>
+<div class="split" id="splitWrap">
+  <div class="left" id="passagePane"></div>
+  <div class="handle" id="dragHandle"></div>
+  <div class="right" id="qPane"></div>
+</div>
+<div class="bot">
+  <div class="bot-left" id="dotsBar"></div>
+  <div class="navbtns"><button class="nav" id="btnPrev" onclick="navQ(-1)">←</button><button class="nav" id="btnNext" onclick="navQ(1)">→</button></div>
+</div>
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" id="ctxHL" onclick="doHighlight()">🖊&nbsp; Highlight</div>
+  <div class="ctx-sep" id="ctxSep1"></div>
+  <div class="ctx-item" id="ctxNote" onclick="openNoteDialog()">📝&nbsp; Note</div>
+  <div class="ctx-sep" id="ctxSep2" style="display:none"></div>
+  <div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑&nbsp; Clear</div>
+</div>
+<div class="note-dialog" id="noteDialog"><div class="note-box"><h4>📝 Add Note</h4><textarea id="noteText" placeholder="Type your note here…"></textarea><div class="note-btns"><button class="note-cancel" onclick="closeNote()">Cancel</button><button class="note-save" onclick="saveNote()">Save Note</button></div></div></div>
+<div class="overlay" id="overlay"><div class="revbox"><h2>📋 Test Results</h2><div class="scorecard" id="scoreCard"></div><div id="revItems"></div><button class="close-btn" onclick="closeReview()">✕ Close</button></div></div>
+<script>
+const PARTS = {
+  1: {
+    title: "TEST 1 – PART 1 (Questions 1–6)",
+    sub: "Read the text. Fill in each gap with ONE word. You must use a word which is somewhere in the rest of the text.",
+    passage: `<h2>Bees</h2>
+<div class="paragraph-block"><p>Bees are small insects, but they are incredibly important for our world. They help many plants grow and live. Without <b>(1) ....................</b>, many fruits, vegetables, and flowers would not be able to make seeds or new plants. So, bees play a very <b>(2) ....................</b> role in nature. We need to understand how much we rely on these busy creatures for our food and for the health of the planet.</p></div>
+<div class="paragraph-block"><p>Bees help plants through a process called pollination. When a bee flies to a flower to drink nectar, tiny pollen grains stick to its body. As the bee <b>(3) ....................</b> to another flower, it carries this pollen with it. This helps the new <b>(4) ....................</b> make seeds. This simple action means we have many foods like apples, berries, and almonds. About one-third of all the food we eat needs bees to grow.</p></div>
+<div class="paragraph-block"><p>Sadly, bee numbers are getting smaller around the <b>(5) ....................</b>. This is because of problems like losing their homes, using harmful chemicals called pesticides, and changes in the weather due to climate change. If there are fewer bees, we will have less <b>(6) ....................</b> to eat, and many plants will also disappear. It is very important to protect bees for the future of our food supply and for a healthy planet.</p></div>`,
+    questions: `<h3>Questions 1–6</h3>
+<div class="instr">Read the text. Fill in each gap with <b>ONE word</b>. You must use a word which is somewhere in the rest of the text.</div>
+<div class="summary-box">
+  <p>Bees are small insects, but they are incredibly important for our world. They help many plants grow and live. Without <span class="inline-qnum" id="qb-1">1</span><input type="text" class="word-input answer-input" data-q="q1" placeholder="1" autocomplete="off">, many fruits, vegetables, and flowers would not be able to make seeds or new plants. So, bees play a very <span class="inline-qnum" id="qb-2">2</span><input type="text" class="word-input answer-input" data-q="q2" placeholder="2" autocomplete="off"> role in nature. We need to understand how much we rely on these busy creatures for our food and for the health of the planet.</p>
+  <p>Bees help plants through a process called pollination. When a bee flies to a flower to drink nectar, tiny pollen grains stick to its body. As the bee <span class="inline-qnum" id="qb-3">3</span><input type="text" class="word-input answer-input" data-q="q3" placeholder="3" autocomplete="off"> to another flower, it carries this pollen with it. This helps the new <span class="inline-qnum" id="qb-4">4</span><input type="text" class="word-input answer-input" data-q="q4" placeholder="4" autocomplete="off"> make seeds. This simple action means we have many foods like apples, berries, and almonds. About one-third of all the food we eat needs bees to grow.</p>
+  <p>Sadly, bee numbers are getting smaller around the <span class="inline-qnum" id="qb-5">5</span><input type="text" class="word-input answer-input" data-q="q5" placeholder="5" autocomplete="off">. This is because of problems like losing their homes, using harmful chemicals called pesticides, and changes in the weather due to climate change. If there are fewer bees, we will have less <span class="inline-qnum" id="qb-6">6</span><input type="text" class="word-input answer-input" data-q="q6" placeholder="6" autocomplete="off"> to eat, and many plants will also disappear. It is very important to protect bees for the future of our food supply and for a healthy planet.</p>
+</div>`
+  },
+  2: {
+    title: "TEST 1 – PART 2 (Questions 7–14)",
+    sub: "Read the texts 7–14 and the statements A–J. Decide which text matches with the situation described in the statements.",
+    passage: `<h2>Walking Tours – Texts 7–14</h2>
+<div class="paragraph-block"><p><span class="para-label">7.</span>The tour was generally well-run, but it would've helped if the guide had spoken more clearly. She rushed through some sections, and I couldn't always catch what she said. It's a shame, because the route was quite scenic. I think headsets would have made a big difference.</p></div>
+<div class="paragraph-block"><p><span class="para-label">8.</span>I joined this tour again after doing it last year with my cousin. The format was similar, but we had a different guide, and he took us to slightly different places. I liked seeing how personal styles affect the experience. That said, the group was larger this time, which made it harder to hear.</p></div>
+<div class="paragraph-block"><p><span class="para-label">9.</span>The tour included many different neighborhoods, each with its own charm. I particularly noticed how distinct the buildings were — modern glass next to older stone houses. We did begin a little late, but the guide kept us moving at a good pace. I'd recommend it to anyone curious about urban design.</p></div>
+<div class="paragraph-block"><p><span class="para-label">10.</span>The walking part wasn't difficult, but the stairs near the end were unexpectedly steep. A few people in the group needed help. I'd say this tour isn't ideal for those with limited mobility. On the plus side, the guide was patient and made sure nobody got left behind.</p></div>
+<div class="paragraph-block"><p><span class="para-label">11.</span>It wasn't the cheapest tour I've taken, especially since entry to two monuments required extra payment. I did enjoy the narrow streets and hidden gardens, though. The guide pointed out details I would have missed on my own. Still, for the price, I expected a bit more.</p></div>
+<div class="paragraph-block"><p><span class="para-label">12.</span>I was especially drawn to the arts quarter, where the walls were covered in creative street murals. The guide explained how the city had funded these projects to bring life back to abandoned areas. We even passed a sculpture studio. This was the most inspiring part of the tour for me.</p></div>
+<div class="paragraph-block"><p><span class="para-label">13.</span>We were late due to a delay in the metro, and I assumed we'd missed too much. But the guide let us catch up and gave a quick explanation of what we'd missed. The rest of the group was friendly too, and the walk was full of fun facts.</p></div>
+<div class="paragraph-block"><p><span class="para-label">14.</span>I've done walking tours in several countries, but this one had a nice personal feel. By the end, I'd chatted with nearly everyone in the group, and a few of us stayed for coffee afterward. I also liked how the guide shared stories from his own life — it made the experience feel more human.</p></div>`,
+    questions: `<h3>Questions 7–14</h3>
+<div class="instr">Read the texts <b>7–14</b> and the statements <b>A–J</b>. Decide which text (<b>7–14</b>) matches with the situation described in the statements. Each statement can be used <b>ONCE</b> only. There are <b>TWO</b> extra statements which you do not need to use.</div>
+<div class="match-row qblock" id="qb-A"><div class="qnum">A</div><div class="person">thinking the tour was too expensive</div><select class="q-select answer-select" data-q="qA"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+<div class="match-row qblock" id="qb-B"><div class="qnum">B</div><div class="person">joining the tour more than once</div><select class="q-select answer-select" data-q="qB"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+<div class="match-row qblock" id="qb-C"><div class="qnum">C</div><div class="person">experiencing difficulty when making the reservation</div><select class="q-select answer-select" data-q="qC"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+<div class="match-row qblock" id="qb-D"><div class="qnum">D</div><div class="person">enjoying learning about local artists</div><select class="q-select answer-select" data-q="qD"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+<div class="match-row qblock" id="qb-E"><div class="qnum">E</div><div class="person">feeling that the guide talked too fast</div><select class="q-select answer-select" data-q="qE"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+<div class="match-row qblock" id="qb-F"><div class="qnum">F</div><div class="person">having a problem with the start of the tour</div><select class="q-select answer-select" data-q="qF"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+<div class="match-row qblock" id="qb-G"><div class="qnum">G</div><div class="person">meeting new people during the experience</div><select class="q-select answer-select" data-q="qG"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+<div class="match-row qblock" id="qb-H"><div class="qnum">H</div><div class="person">saying the tour included varied building styles</div><select class="q-select answer-select" data-q="qH"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+<div class="match-row qblock" id="qb-I"><div class="qnum">I</div><div class="person">advising that the route may be physically demanding</div><select class="q-select answer-select" data-q="qI"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>
+<div class="match-row qblock" id="qb-J"><div class="qnum">J</div><div class="person">being surprised by how enjoyable the tour was</div><select class="q-select answer-select" data-q="qJ"><option value="">—</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option></select></div>`
+  },
+  3: {
+    title: "TEST 1 – PART 3 (Questions 15–20)",
+    sub: "Read the text and choose the correct heading for each paragraph from the list of headings below.",
+    passage: `<h2>Urban Gardening</h2>
+<div class="paragraph-block"><p><span class="para-label">I.</span>As urban areas become more crowded, people are finding small ways to reconnect with nature. Some individuals have transformed balconies into plant havens, while others contribute to neighborhood plots where friends and strangers work side by side. These green pockets don't just produce food—they encourage healthier habits and inspire people to spend time outdoors. Children involved in school gardening programs often become curious about the environment and develop lifelong skills. Whether harvesting fresh herbs at home or volunteering in shared gardens, more and more city residents are discovering that small-scale growing projects offer both personal rewards and community benefits.</p></div>
+<div class="paragraph-block"><p><span class="para-label">II.</span>The impact of local food production often goes unnoticed, but it has significant environmental effects. Transporting produce across long distances uses energy and creates packaging waste, so growing food closer to home reduces these issues. In some neighborhoods, small gardens attract birds and helpful insects, quietly improving biodiversity. The heat in cities can be softened by rooftop gardens, which cool the surrounding air. People may not realize that choosing to grow a few vegetables or herbs themselves helps limit the need for refrigerated storage and long-haul trucks. These simple decisions contribute to a cleaner, more sustainable urban environment over time.</p></div>
+<div class="paragraph-block"><p><span class="para-label">III.</span>Turning city spaces into gardens isn't without its difficulties. Sometimes people use old shelves or build vertical plant walls to make the most of limited space. Soil quality is another concern, since ground in cities might be contaminated from past industrial use. Gardeners often solve this by purchasing clean soil or creating raised beds. Water conservation matters too, especially in dry seasons when restrictions are common. Small pests like aphids can become a problem, so gardeners often invite natural predators like ladybugs to help. Through creativity and persistence, people manage to keep their urban gardens thriving despite these challenges.</p></div>
+<div class="paragraph-block"><p><span class="para-label">IV.</span>Working with plants doesn't just fill kitchens with fresh ingredients; it also nurtures the gardener's well-being. People often find themselves reaching for healthier meals when fresh produce is just steps away. The physical activity involved, whether lifting pots or pulling weeds, keeps the body moving gently. Tending plants also becomes part of a calming routine, offering quiet moments of focus that reduce stress. Spending time in the open air provides important health benefits, from exposure to natural light to improvements in sleep patterns. Over time, these simple activities support both physical health and emotional balance in daily life.</p></div>
+<div class="paragraph-block"><p><span class="para-label">V.</span>A once-empty lot can become a lively meeting place when transformed into a garden. Shared planting spaces offer more than just food—they give people reasons to gather, share tools, and teach each other new techniques. Extra produce from these gardens often finds its way to local food banks or families in need, quietly supporting those who face food shortages. Some groups organize events around planting or harvesting, turning gardening into a social activity. These cooperative efforts do more than beautify a neighborhood; they create friendships and partnerships that might not have existed otherwise, strengthening the local community.</p></div>
+<div class="paragraph-block"><p><span class="para-label">VI.</span>Technology has quietly revolutionized how city residents approach gardening. Some use systems that circulate water and nutrients directly to plant roots, avoiding the need for soil. Others rely on modern grow lights to nurture plants indoors, creating year-round harvests even in apartments without balconies. Monitoring devices can alert gardeners when moisture levels drop, helping them care for plants more accurately. In some cities, entire warehouses have been converted into indoor farms, producing greens efficiently and without taking up much land. As these innovations become more affordable, more people are finding ways to grow fresh produce in tight spaces.</p></div>`,
+    questions: `<h3>Questions 15–20</h3>
+<div class="instr">Read the text and choose the correct heading (<b>A–H</b>) for each paragraph. There are more headings than paragraphs, so you will not use all of them. You cannot use any heading more than once.<br><br>
+<b>List of Headings:</b><br>
+<b>A</b> Ancient Gardening Methods &nbsp;|&nbsp; <b>B</b> Quiet Shifts in Daily Routines &nbsp;|&nbsp; <b>C</b> Building Unseen Connections &nbsp;|&nbsp; <b>D</b> Innovations for Modern Living &nbsp;|&nbsp; <b>E</b> Climate and Urban Heat &nbsp;|&nbsp; <b>F</b> Reimagining Space and Purpose &nbsp;|&nbsp; <b>G</b> Balancing Effort and Reward &nbsp;|&nbsp; <b>H</b> Small Actions, Lasting Impact</div>
+<div class="match-row qblock" id="qb-15"><div class="qnum">15</div><div class="person">Paragraph I</div><select class="q-select answer-select" data-q="q15"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-16"><div class="qnum">16</div><div class="person">Paragraph II</div><select class="q-select answer-select" data-q="q16"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-17"><div class="qnum">17</div><div class="person">Paragraph III</div><select class="q-select answer-select" data-q="q17"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-18"><div class="qnum">18</div><div class="person">Paragraph IV</div><select class="q-select answer-select" data-q="q18"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-19"><div class="qnum">19</div><div class="person">Paragraph V</div><select class="q-select answer-select" data-q="q19"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-20"><div class="qnum">20</div><div class="person">Paragraph VI</div><select class="q-select answer-select" data-q="q20"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>`
+  },
+  4: {
+    title: "TEST 1 – PART 4 (Questions 21–29)",
+    sub: "Read the following text for questions 21–29.",
+    passage: `<h2>The Origins and Evolution of Writing Systems</h2>
+<div class="paragraph-block"><p>Writing is one of humanity's most important inventions. It changed societies by allowing people to record information, communicate across distances, and preserve knowledge. While spoken language developed naturally over thousands of years, writing systems were created deliberately. This invention led to the growth of complex civilizations because it made administration, law, and culture more permanent and organized. Without writing, societies would have had to rely solely on memory and oral transmission, which are vulnerable to distortion and loss over time.</p></div>
+<div class="paragraph-block"><p>The earliest writing system is believed to be cuneiform, developed by the Sumerians of ancient Mesopotamia around 3200 BCE. Cuneiform began as pictograms—simple pictures representing objects. Over time, these evolved into wedge-shaped marks pressed into clay tablets with a stylus. Cuneiform was first used for accounting, such as recording crops and trade, but it later expanded to include laws, literature, and historical records. The Epic of Gilgamesh, one of the world's oldest literary works, was written in cuneiform. Because clay tablets were durable, many examples of cuneiform writing have survived for thousands of years, providing historians with valuable insight into early societies.</p></div>
+<div class="paragraph-block"><p>At roughly the same time, Egyptian hieroglyphs appeared. These were used for religious texts, monuments, and tomb decorations. Hieroglyphs combined pictorial symbols with phonetic signs, allowing scribes to write both sounds and ideas. Learning hieroglyphs required years of training, so literacy was mostly restricted to priests and official scribes. This maintained a strict division between literate and non-literate classes in ancient Egypt. Hieroglyphs also had different forms: one for formal inscriptions and others for everyday use, such as hieratic and demotic scripts. These simplified versions allowed faster writing but were still accessible only to specialists.</p></div>
+<div class="paragraph-block"><p>Other early scripts developed as well. The Indus Valley script, found in present-day Pakistan and India, remains undeciphered because it lacks a bilingual text like the Rosetta Stone, which was essential for translating Egyptian hieroglyphs. As a result, scholars know little about the language or society that used this script. In ancient China, inscriptions on oracle bones from around 1200 BCE are considered the earliest form of Chinese writing. These characters eventually developed into modern Chinese script, one of the world's longest-lasting writing traditions. The Chinese script has influenced other East Asian writing systems, such as Japanese kanji and Korean hanja, although these cultures later developed their own unique systems.</p></div>
+<div class="paragraph-block"><p>A major breakthrough in the history of writing was the invention of alphabetic systems. The first true alphabet appeared around 1800 BCE in the Sinai Peninsula. This system simplified writing by using symbols to represent individual sounds rather than whole words or syllables. The Phoenicians, a seafaring people from the eastern Mediterranean, refined this alphabet, creating a script that became the basis for Greek, Latin, and most European alphabets, including modern English. The Phoenician system had just 22 characters, making it much simpler to learn compared to systems like hieroglyphs or cuneiform. This simplicity contributed to wider literacy, especially among merchants who needed to keep records but were not professional scribes.</p></div>
+<div class="paragraph-block"><p>Writing systems also became tools of political power. Governments used writing to make laws, record taxes, and control large populations. In China, the Qin Dynasty (221–206 BCE) introduced a standardized script to unify the empire. This allowed officials from different regions to communicate in writing, even if they spoke different dialects. Standardizing the script helped centralize government control and promote cultural unity. In other parts of the world, rulers used inscriptions on stone monuments to demonstrate their power and achievements. For example, the Behistun Inscription, created by the Persian king Darius I, recorded his victories in three languages, serving both as propaganda and a record of history.</p></div>
+<div class="paragraph-block"><p>Religious texts were another driving force in the spread of writing. Sacred works like the Hebrew Bible, the New Testament, and the Quran were copied for centuries, helping to maintain literacy in different cultures. In monasteries across medieval Europe, monks copied religious manuscripts by hand, preserving not only religious knowledge but also historical records, scientific observations, and literature. In some cases, religious texts were among the first works translated into new writing systems. When Christian missionaries traveled to new regions, they often created alphabets or adapted existing ones to translate religious texts into local languages, spreading both literacy and belief.</p></div>
+<div class="paragraph-block"><p>Finally, the invention of paper and printing made written communication more widespread. Paper, invented in China during the Han Dynasty around the 2nd century CE, was cheaper and easier to use than clay tablets, papyrus, or parchment. Its invention contributed to the development of public education because books and documents became more affordable. In the 15th century, Gutenberg's printing press in Europe transformed the way information was shared. Before printing, producing a single book could take months or years. With printing technology, multiple copies could be made quickly and cheaply. This revolution allowed ideas to spread rapidly, fueling movements like the Renaissance and the Reformation. Printing also contributed to the rise of newspapers, academic publishing, and mass communication—developments that continue to shape the modern world.</p></div>`,
+    questions: `<h3>Questions 21–24</h3>
+<div class="instr">For questions <b>21–24</b>, choose the correct answer, <b>A, B, C, or D</b>.</div>
+<div class="mcq-card qblock" id="qb-21"><div class="mcq-title">21 Early societies used writing to...</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q21" data-val="A" onclick="pickMCQ('q21','A')"><div class="letter">A</div><div style="padding-left:10px">record laws and cultural knowledge.</div></div>
+  <div class="mcq-opt" data-q="q21" data-val="B" onclick="pickMCQ('q21','B')"><div class="letter">B</div><div style="padding-left:10px">replace face-to-face communication.</div></div>
+  <div class="mcq-opt" data-q="q21" data-val="C" onclick="pickMCQ('q21','C')"><div class="letter">C</div><div style="padding-left:10px">memorize stories more quickly.</div></div>
+  <div class="mcq-opt" data-q="q21" data-val="D" onclick="pickMCQ('q21','D')"><div class="letter">D</div><div style="padding-left:10px">teach people new languages.</div></div>
+</div></div>
+<div class="mcq-card qblock" id="qb-22"><div class="mcq-title">22 Learning hieroglyphs was...</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q22" data-val="A" onclick="pickMCQ('q22','A')"><div class="letter">A</div><div style="padding-left:10px">quick and easy for most people.</div></div>
+  <div class="mcq-opt" data-q="q22" data-val="B" onclick="pickMCQ('q22','B')"><div class="letter">B</div><div style="padding-left:10px">possible for everyone in Egypt.</div></div>
+  <div class="mcq-opt" data-q="q22" data-val="C" onclick="pickMCQ('q22','C')"><div class="letter">C</div><div style="padding-left:10px">based on memorizing the alphabet.</div></div>
+  <div class="mcq-opt" data-q="q22" data-val="D" onclick="pickMCQ('q22','D')"><div class="letter">D</div><div style="padding-left:10px">limited to scribes and priests.</div></div>
+</div></div>
+<div class="mcq-card qblock" id="qb-23"><div class="mcq-title">23 The Indus Valley script ...</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q23" data-val="A" onclick="pickMCQ('q23','A')"><div class="letter">A</div><div style="padding-left:10px">has been fully translated by scholars.</div></div>
+  <div class="mcq-opt" data-q="q23" data-val="B" onclick="pickMCQ('q23','B')"><div class="letter">B</div><div style="padding-left:10px">has not been translated by experts</div></div>
+  <div class="mcq-opt" data-q="q23" data-val="C" onclick="pickMCQ('q23','C')"><div class="letter">C</div><div style="padding-left:10px">is still used in modern India.</div></div>
+  <div class="mcq-opt" data-q="q23" data-val="D" onclick="pickMCQ('q23','D')"><div class="letter">D</div><div style="padding-left:10px">is very similar to the Rosetta Stone.</div></div>
+</div></div>
+<div class="mcq-card qblock" id="qb-24"><div class="mcq-title">24 The Qin Dynasty introduced a standardized script to...</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q24" data-val="A" onclick="pickMCQ('q24','A')"><div class="letter">A</div><div style="padding-left:10px">translate religious texts.</div></div>
+  <div class="mcq-opt" data-q="q24" data-val="B" onclick="pickMCQ('q24','B')"><div class="letter">B</div><div style="padding-left:10px">demonstrate their power and achievements.</div></div>
+  <div class="mcq-opt" data-q="q24" data-val="C" onclick="pickMCQ('q24','C')"><div class="letter">C</div><div style="padding-left:10px">unify government communication.</div></div>
+  <div class="mcq-opt" data-q="q24" data-val="D" onclick="pickMCQ('q24','D')"><div class="letter">D</div><div style="padding-left:10px">replace spoken dialects.</div></div>
+</div></div>
+<h3 style="margin-top:24px">Questions 25–29</h3>
+<div class="instr">For questions <b>25–29</b>, decide if the following statements agree with the information given in the text.</div>
+<div class="match-row qblock" id="qb-25"><div class="qnum">25</div><div class="person">Writing systems appeared accidentally rather than through deliberate effort.</div><select class="q-select answer-select" data-q="q25"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>
+<div class="match-row qblock" id="qb-26"><div class="qnum">26</div><div class="person">The ability to write in cuneiform was limited to trained scribes in ancient Mesopotamia.</div><select class="q-select answer-select" data-q="q26"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>
+<div class="match-row qblock" id="qb-27"><div class="qnum">27</div><div class="person">The Phoenician alphabet became the basis for many modern alphabets.</div><select class="q-select answer-select" data-q="q27"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>
+<div class="match-row qblock" id="qb-28"><div class="qnum">28</div><div class="person">At Behistun, the Persian king Darius I chronicled his victories in a multilingual inscription.</div><select class="q-select answer-select" data-q="q28"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>
+<div class="match-row qblock" id="qb-29"><div class="qnum">29</div><div class="person">The transmission of knowledge remained mostly the same after Gutenberg's press appeared.</div><select class="q-select answer-select" data-q="q29"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>`
+  },
+  5: {
+    title: "TEST 1 – PART 5 (Questions 30–35)",
+    sub: "Read the following text for questions 30–35.",
+    passage: `<h2>The Neuroplasticity of the Adult Brain</h2>
+<div class="paragraph-block"><p>The traditional view of the adult brain as a static, unchangeable organ has been largely overturned by advances in neuroscience, revealing its remarkable capacity for neuroplasticity. This refers to the brain's ability to reorganize itself by forming new neural connections or altering existing ones, throughout an individual's life. Far from being fixed after childhood, the adult brain continuously adapts to new experiences, learning, and environmental demands. This inherent adaptability underlies our capacity for lifelong learning, skill acquisition, and even recovery from brain injury.</p></div>
+<div class="paragraph-block"><p>One of the most compelling examples of adult neuroplasticity is evident in learning and memory. When we acquire a new language, master a musical instrument, or learn a complex motor skill, our brains literally change. Specific neural pathways involved in these activities strengthen, and new synaptic connections form, reflecting the brain's physical restructuring in response to novel information and repeated practice. This demonstrates how active engagement with new stimuli directly shapes our cognitive architecture, enhancing specific abilities over time.</p></div>
+<div class="paragraph-block"><p>Beyond skill acquisition, neuroplasticity plays a crucial role in recovery from brain damage. Following a stroke or traumatic brain injury, unaffected parts of the brain can often take over functions previously performed by the damaged regions. This compensatory plasticity allows individuals to regain lost abilities, sometimes remarkably. Therapeutic interventions like rehabilitation are specifically designed to harness this innate capacity, guiding the brain to rewire itself more effectively and restore functional independence.</p></div>
+<div class="paragraph-block"><p>However, neuroplasticity isn't always beneficial; it also underpins the development of some maladaptive behaviors and disorders. Chronic stress, for instance, can lead to negative structural changes in brain regions associated with emotion regulation and decision-making, potentially contributing to anxiety or depression. Similarly, addictive behaviors are linked to profound plastic changes in the brain's reward pathways, making it increasingly harder for individuals to break free from harmful patterns, highlighting complex challenges.</p></div>
+<div class="paragraph-block"><p>The mechanisms driving neuroplasticity are multifaceted, involving intricate changes at cellular level. These include alterations in synaptic strength, which refers to how efficiently neurons communicate with each other. Furthermore, neuroplasticity involves the growth of new dendrites, the branching structures of neurons that receive signals. To a limited extent, even the generation of new neurons, known as neurogenesis, occurs in specific brain areas, contributing to this dynamic adaptability.</p></div>
+<div class="paragraph-block"><p>Beyond these intrinsic processes, various lifestyle factors are powerful modulators of beneficial neuroplasticity. Regular physical exercise, for instance, significantly increases blood flow to the brain and stimulates the production of growth factors essential for neuronal health and the formation of new connections. Adequate and consistent sleep plays a vital role in memory consolidation and the pruning of less-used synaptic connections, optimizing neural networks for future learning and cognitive efficiency.</p></div>
+<div class="paragraph-block"><p>The recognition of adult neuroplasticity has profound implications for education, rehabilitation, and mental health. It emphasizes that learning is a lifelong process and that cognitive abilities are not fixed at a certain age but can be continually enhanced and modified through conscious effort. This understanding empowers individuals to actively shape their own brains through lifestyle choices and engaging in mentally challenging activities, fostering greater cognitive resilience and overall well-being well into old age.</p></div>`,
+    questions: `<h3>Questions 30–33</h3>
+<div class="instr">For questions <b>30–33</b>, fill in the missing information in the numbered spaces. Write <b>no more than ONE WORD and / or A NUMBER</b> for each question.</div>
+<div class="summary-box">
+  <p>The adult brain's remarkable adaptability, known as neuroplasticity, disproves the old view of it as <span class="inline-qnum" id="qb-30">30</span><input type="text" class="word-input answer-input" data-q="q30" placeholder="30" autocomplete="off">; our capacity for learning actually involves physical brain changes. This plasticity also aids <span class="inline-qnum" id="qb-31">31</span><input type="text" class="word-input answer-input" data-q="q31" placeholder="31" autocomplete="off"> from brain injuries, as unaffected areas can take over functions, though it can also result in maladaptive changes contributing to disorders. The underlying mechanisms of these brain changes occur at the <span class="inline-qnum" id="qb-32">32</span><input type="text" class="word-input answer-input" data-q="q32" placeholder="32" autocomplete="off"> level, altering neuronal communication. Fortunately, various lifestyle factors like exercise, sleep, and nutrition promote beneficial brain changes, confirming this understanding has broad <span class="inline-qnum" id="qb-33">33</span><input type="text" class="word-input answer-input" data-q="q33" placeholder="33" autocomplete="off"> and showing our brains can keep adapting and improving throughout life.</p>
+</div>
+<h3 style="margin-top:24px">Questions 34–35</h3>
+<div class="instr">For questions <b>34–35</b>, choose the correct answer <b>A, B, C, or D</b>.</div>
+<div class="mcq-card qblock" id="qb-34"><div class="mcq-title">34 What is the main idea of the passage?</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q34" data-val="A" onclick="pickMCQ('q34','A')"><div class="letter">A</div><div style="padding-left:10px">The adult brain can change and adapt throughout life.</div></div>
+  <div class="mcq-opt" data-q="q34" data-val="B" onclick="pickMCQ('q34','B')"><div class="letter">B</div><div style="padding-left:10px">Neuroplasticity exclusively helps with recovery from physical brain injuries.</div></div>
+  <div class="mcq-opt" data-q="q34" data-val="C" onclick="pickMCQ('q34','C')"><div class="letter">C</div><div style="padding-left:10px">The adult brain stops changing after childhood and remains fixed.</div></div>
+  <div class="mcq-opt" data-q="q34" data-val="D" onclick="pickMCQ('q34','D')"><div class="letter">D</div><div style="padding-left:10px">Brain changes primarily cause the development of negative habits.</div></div>
+</div></div>
+<div class="mcq-card qblock" id="qb-35"><div class="mcq-title">35 What is a key takeaway from learning about neuroplasticity?</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q35" data-val="A" onclick="pickMCQ('q35','A')"><div class="letter">A</div><div style="padding-left:10px">Adult brains quickly lose their ability to adapt after maturity.</div></div>
+  <div class="mcq-opt" data-q="q35" data-val="B" onclick="pickMCQ('q35','B')"><div class="letter">B</div><div style="padding-left:10px">Only professional medical therapy can effectively change brain pathways.</div></div>
+  <div class="mcq-opt" data-q="q35" data-val="C" onclick="pickMCQ('q35','C')"><div class="letter">C</div><div style="padding-left:10px">Individuals can influence their brain's ongoing development.</div></div>
+  <div class="mcq-opt" data-q="q35" data-val="D" onclick="pickMCQ('q35','D')"><div class="letter">D</div><div style="padding-left:10px">Brain health is mostly determined by limited early life experiences.</div></div>
+</div></div>`
+  }
+};
+const CORRECT = {
+  q1:"bees", q2:"important", q3:"flies", q4:"flower", q5:"world", q6:"food",
+  qA:"11", qB:"8", qC:"", qD:"12", qE:"7", qF:"9", qG:"14", qH:"9", qI:"10", qJ:"",
+  q15:"H", q16:"E", q17:"G", q18:"B", q19:"C", q20:"D",
+  q21:"A", q22:"D", q23:"B", q24:"C",
+  q25:"False", q26:"True", q27:"True", q28:"True", q29:"False",
+  q30:"static", q31:"recovery", q32:"cellular", q33:"implications",
+  q34:"A", q35:"C"
+};
+const ACCEPT = {
+  q30:["static","unchangeable"]
+};
+const EXPLAIN = {
+  q1:"The text starts with 'Bees are small insects...' — without bees, many fruits, vegetables, and flowers could not make seeds.",
+  q2:"Sentence 1 states bees are 'incredibly important', so they play a very important role in nature.",
+  q3:"The previous sentence says 'When a bee flies to a flower...', so 'As the bee flies to another flower...'.",
+  q4:"It carries pollen to 'another flower', helping the new flower make seeds.",
+  q5:"Sentence 1 mentions 'our world', so bee numbers are getting smaller around the world.",
+  q6:"Sentence 4 of paragraph 1 mentions 'for our food', so fewer bees mean less food to eat.",
+  qA:"Text 11 notes it wasn't the cheapest tour, two monuments needed extra payment, and 'for the price, I expected a bit more'.",
+  qB:"Text 8 says: 'I joined this tour again after doing it last year...'.",
+  qC:"None of the texts (7–14) mention making a reservation (extra statement).",
+  qD:"Text 12 highlights the arts quarter, creative street murals, and a sculpture studio.",
+  qE:"Text 7 mentions the guide spoke unclearly and 'rushed through some sections'.",
+  qF:"Text 9 notes: 'We did begin a little late...'.",
+  qG:"Text 14 mentions chatting with nearly everyone in the group and staying for coffee.",
+  qH:"Text 9 highlights distinct building styles: 'modern glass next to older stone houses'.",
+  qI:"Text 10 warns about unexpectedly steep stairs near the end and says it isn't ideal for limited mobility.",
+  qJ:"None of the texts describe being surprised by how enjoyable the tour was (extra statement).",
+  q15:"Paragraph I focuses on small-scale growing projects bringing personal rewards and community benefits (Small Actions, Lasting Impact).",
+  q16:"Paragraph II discusses local food production, reducing transport/waste, cooling city air, and biodiversity (Climate and Urban Heat).",
+  q17:"Paragraph III covers challenges (space, soil, water, pests) and persistence/creativity to keep gardens thriving (Balancing Effort and Reward).",
+  q18:"Paragraph IV describes health, stress reduction, open air, and sleep habits (Quiet Shifts in Daily Routines).",
+  q19:"Paragraph V emphasizes shared spaces, food banks, friendships, and strengthening community (Building Unseen Connections).",
+  q20:"Paragraph VI focuses on hydroponics, grow lights, monitoring devices, and indoor farms (Innovations for Modern Living).",
+  q21:"Paragraph 1 states writing allowed societies to record information, preserve knowledge, and organize law and culture.",
+  q22:"Paragraph 3 states literacy in hieroglyphs was mostly restricted to priests and official scribes.",
+  q23:"Paragraph 4 states the Indus Valley script 'remains undeciphered'.",
+  q24:"Paragraph 6 states the Qin Dynasty introduced a standardized script to unify the empire and let officials communicate in writing.",
+  q25:"Paragraph 1 contrasts spoken language with writing systems, which 'were created deliberately'.",
+  q26:"Paragraph 2–3 context: scribes were trained specialists, though accounting first began on clay tablets.",
+  q27:"Paragraph 5 states the Phoenician script became the basis for Greek, Latin, and most European alphabets.",
+  q28:"Paragraph 6 states Darius I's Behistun Inscription recorded his victories in three languages.",
+  q29:"Paragraph 8 shows Gutenberg's printing press transformed how information was shared and spread ideas rapidly.",
+  q30:"Paragraph 1 refers to the traditional view of the adult brain as 'static'.",
+  q31:"Paragraph 1 & 3 mention 'recovery from brain injury / brain damage'.",
+  q32:"Paragraph 5 states mechanisms involve 'intricate changes at cellular level'.",
+  q33:"Paragraph 7 states recognition of adult neuroplasticity has 'profound implications'.",
+  q34:"The passage centers on how the adult brain reorganizes and adapts throughout life.",
+  q35:"Paragraph 7 highlights that individuals can actively shape their own brains through lifestyle choices and effort."
+};
+const Q_IDS = [
+  "q1","q2","q3","q4","q5","q6",
+  "qA","qB","qC","qD","qE","qF","qG","qH","qI","qJ",
+  "q15","q16","q17","q18","q19","q20",
+  "q21","q22","q23","q24","q25","q26","q27","q28","q29",
+  "q30","q31","q32","q33","q34","q35"
+];
+const Q_LABELS = [
+  "1","2","3","4","5","6",
+  "A","B","C","D","E","F","G","H","I","J",
+  "15","16","17","18","19","20",
+  "21","22","23","24","25","26","27","28","29",
+  "30","31","32","33","34","35"
+];
+const QTEXT = {
+  q1:"1 – Without _____, many fruits, vegetables, and flowers...",
+  q2:"2 – So, bees play a very _____ role in nature.",
+  q3:"3 – As the bee _____ to another flower...",
+  q4:"4 – This helps the new _____ make seeds.",
+  q5:"5 – bee numbers are getting smaller around the _____.",
+  q6:"6 – we will have less _____ to eat",
+  qA:"A) thinking the tour was too expensive",
+  qB:"B) joining the tour more than once",
+  qC:"C) experiencing difficulty when making the reservation",
+  qD:"D) enjoying learning about local artists",
+  qE:"E) feeling that the guide talked too fast",
+  qF:"F) having a problem with the start of the tour",
+  qG:"G) meeting new people during the experience",
+  qH:"H) saying the tour included varied building styles",
+  qI:"I) advising that the route may be physically demanding",
+  qJ:"J) being surprised by how enjoyable the tour was",
+  q15:"15 – Paragraph I", q16:"16 – Paragraph II", q17:"17 – Paragraph III",
+  q18:"18 – Paragraph IV", q19:"19 – Paragraph V", q20:"20 – Paragraph VI",
+  q21:"21 – Early societies used writing to...", q22:"22 – Learning hieroglyphs was...",
+  q23:"23 – The Indus Valley script ...", q24:"24 – The Qin Dynasty introduced a standardized script to...",
+  q25:"25 – Writing systems appeared accidentally rather than through deliberate effort.",
+  q26:"26 – The ability to write in cuneiform was limited to trained scribes in ancient Mesopotamia.",
+  q27:"27 – The Phoenician alphabet became the basis for many modern alphabets.",
+  q28:"28 – At Behistun, the Persian king Darius I chronicled his victories in a multilingual inscription.",
+  q29:"29 – The transmission of knowledge remained mostly the same after Gutenberg's press appeared.",
+  q30:"30 – old view of it as _____", q31:"31 – also aids _____ from brain injuries",
+  q32:"32 – occur at the _____ level", q33:"33 – has broad _____",
+  q34:"34 – What is the main idea of the passage?", q35:"35 – What is a key takeaway from learning about neuroplasticity?"
+};
+const answers = {};
+const savedPassage = {};
+let activePart = 1;
+let currentQ = 0;
+function normalizeAnswer(v){return String(v||'').trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ');}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function answersMatch(id,user){
+  const u=normalizeAnswer(user);
+  if(!u || !CORRECT[id]) return false;
+  const list=ACCEPT[id]||[CORRECT[id]];
+  return list.some(x=>normalizeAnswer(x)===u);
+}
+function setCurrent(id){const i=Q_IDS.indexOf(id);if(i>=0){currentQ=i;renderDots();}}
+function isAnswered(id){return normalizeAnswer(answers[id])!=='';}
+function partOfIndex(idx){
+  if(idx <= 5) return 1;
+  if(idx <= 15) return 2;
+  if(idx <= 21) return 3;
+  if(idx <= 30) return 4;
+  return 5;
+}
+function switchPart(partNum, targetIdx = null){
+  const pPane = document.getElementById('passagePane');
+  if(pPane.innerHTML) savedPassage[activePart] = pPane.innerHTML;
+  activePart = partNum;
+  [1,2,3,4,5].forEach(n => document.getElementById('tab'+n).classList.toggle('active', n===partNum));
+  document.getElementById('partTitle').textContent = PARTS[partNum].title;
+  document.getElementById('partSub').textContent = PARTS[partNum].sub;
+  pPane.innerHTML = savedPassage[partNum] || PARTS[partNum].passage;
+  document.getElementById('qPane').innerHTML = PARTS[partNum].questions;
+  bindInputs();
+  if(targetIdx !== null){
+    currentQ = targetIdx;
+  } else {
+    currentQ = partNum===1 ? 0 : partNum===2 ? 6 : partNum===3 ? 16 : partNum===4 ? 22 : 31;
+  }
+  renderDots();
+}
+function bindInputs(){
+  document.querySelectorAll('.answer-select').forEach(el => {
+    if(answers[el.dataset.q]) el.value = answers[el.dataset.q];
+    el.addEventListener('change', ()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+    el.addEventListener('focus', ()=>setCurrent(el.dataset.q));
+  });
+  document.querySelectorAll('.answer-input').forEach(el => {
+    if(answers[el.dataset.q]) el.value = answers[el.dataset.q];
+    el.addEventListener('input', ()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+    el.addEventListener('focus', ()=>setCurrent(el.dataset.q));
+  });
+  document.querySelectorAll('.mcq-opt').forEach(opt => {
+    const q = opt.dataset.q;
+    if(answers[q] === opt.dataset.val) opt.classList.add('selected');
+  });
+}
+function pickMCQ(q, val){
+  answers[q] = (answers[q] === val) ? '' : val;
+  document.querySelectorAll(`.mcq-opt[data-q="${q}"]`).forEach(el => {
+    el.classList.toggle('selected', el.dataset.val === answers[q]);
+  });
+  setCurrent(q);
+  renderDots();
+}
+function renderDots(){
+  let d = `<span class="plabel">Part ${activePart}</span>`;
+  Q_IDS.forEach((id,i) => {
+    d += `<div class="dot ${isAnswered(id)?'ans':''} ${i===currentQ?'cur':''}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;
+  });
+  document.getElementById('dotsBar').innerHTML = d;
+  document.getElementById('btnPrev').disabled = currentQ===0;
+  document.getElementById('btnNext').disabled = currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+  currentQ = Math.max(0, Math.min(Q_IDS.length-1, i));
+  const targetPart = partOfIndex(currentQ);
+  if(targetPart !== activePart){
+    switchPart(targetPart, currentQ);
+  }
+  const lbl = Q_LABELS[currentQ];
+  const el = document.getElementById('qb-' + lbl);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+  const inp = document.querySelector(`[data-q="${Q_IDS[currentQ]}"]`);
+  if(inp && inp.focus) inp.focus();
+  renderDots();
+}
+function navQ(dir){jumpToQ(currentQ + dir);}
+const ctxMenu=document.getElementById('ctxMenu');let savedRange=null,clickedHL=null;
+function show(id){document.getElementById(id).style.display='';} function hide(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function onMU(e){
+  if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;
+  const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+  if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;show('ctxHL');show('ctxSep1');show('ctxNote');hide('ctxSep2');hide('ctxClear');showMenu(e);e.stopPropagation();}
+  else if(hlT){clickedHL=hlT;savedRange=null;hide('ctxHL');hide('ctxSep1');hide('ctxNote');show('ctxSep2');show('ctxClear');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function wrapRange(cls,note){if(!savedRange)return;try{const sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;savedRange.surroundContents(sp);}catch(err){const f=savedRange.extractContents(),sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;sp.appendChild(f);savedRange.insertNode(sp);}window.getSelection().removeAllRanges();savedRange=null;}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+(function(){
+  const handle=document.getElementById('dragHandle');let dragging=false,startX=0,startW=0;
+  handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+  document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+  document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+let secs=0,timerStarted=false,timerStopped=false,timerInterval=null;
+function renderTimer(){const mins=Math.floor(secs/60),seconds=secs%60;document.getElementById('timerTxt').textContent=String(mins).padStart(2,'0')+':'+String(seconds).padStart(2,'0');}
+function startTimer(){if(timerStarted||timerStopped)return;timerStarted=true;renderTimer();timerInterval=setInterval(()=>{secs++;renderTimer();},1000);}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}timerStarted=false;timerStopped=true;}
+function openReview(){
+  stopTimer();
+  let score=0, items='';
+  Q_IDS.forEach((id,idx)=>{
+    const user=answers[id]||'', ok=answersMatch(id,user);
+    if(ok)score++;
+    const corrDisplay = CORRECT[id] || 'Extra (No match)';
+    items+=`<div class="ritem"><div class="rlabel">Item ${Q_LABELS[idx]}</div><div style="margin-bottom:5px">${escapeHTML(QTEXT[id])}</div><div>Your answer: <b>${escapeHTML(user||'—')}</b> &nbsp; ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Key: <b>'+escapeHTML(corrDisplay)+'</b>'}</div><div class="explain-box"><b>Explanation:</b> ${escapeHTML(EXPLAIN[id]||'')}</div></div>`;
+  });
+  document.getElementById('scoreCard').innerHTML=`<div class="band">${score} / 35</div><div><b>Correct answers:</b> ${score} &nbsp; | &nbsp; <b>Time:</b> ${document.getElementById('timerTxt').textContent}</div>`;
+  document.getElementById('revItems').innerHTML=items;
+  document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeReview();});
+switchPart(1, 0);
+startTimer();
+</script>
+</body>
+</html>
+```[cite: 10]

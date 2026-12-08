@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEFR Reading – Test 4 (Parts 1–5)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:Arial,sans-serif;font-size:14px;color:#222;background:#fff;overflow:hidden}
+body{display:flex;flex-direction:column}
+[class*="netlify"],[id*="netlify"],a[href*="netlify.com"],iframe[src*="netlify"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.promo-bar{width:100%;background:#1d3557;border-bottom:1px solid #17304d;flex-shrink:0;padding:7px 18px;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:12.5px}
+.promo-bar a{color:#ffd166;font-weight:700;text-decoration:none}
+.promo-bar a:hover{text-decoration:underline}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;border-bottom:2px solid #ddd;background:#fff;flex-shrink:0;position:relative;z-index:20}
+.topbar-left{display:flex;align-items:center}
+.topbar-logo{background:#c8102e;color:#fff;font-weight:900;font-size:19px;padding:4px 9px;letter-spacing:2px}
+.tid{font-size:13px;color:#444;margin-left:12px;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.timer{display:flex;align-items:center;gap:7px;border:1px solid #ccc;border-radius:3px;padding:5px 14px;font-size:15px;font-weight:700;color:#222;background:#f7f7f7}
+.timer svg{width:17px;height:17px}
+.finish-btn{background:#1d3557;color:#fff;border:none;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:3px}
+.finish-btn:hover{background:#142640}
+.finish-btn.finished{background:#2d6a4f}
+.part-hdr{background:#f5f5f5;padding:10px 18px;border-bottom:1px solid #ccc;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.part-hdr strong{display:block;font-size:14px}
+.part-hdr span{font-size:13px;color:#555}
+.part-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.part-tab{padding:5px 11px;border:1px solid #bbb;background:#fff;border-radius:3px;font-size:12px;font-weight:700;cursor:pointer;color:#333}
+.part-tab.active{background:#c8102e;color:#fff;border-color:#c8102e}
+.split{display:flex;flex:1;overflow:hidden;position:relative;z-index:1}
+.left{width:52%;min-width:280px;overflow-y:auto;padding:26px 32px;line-height:1.78;font-size:14px;flex-shrink:0}
+.left h2{font-size:20px;font-weight:700;margin-bottom:14px;line-height:1.4;text-align:center}
+.left p{margin-bottom:12px;text-align:justify}
+.paragraph-block{margin:0 0 18px;scroll-margin-top:18px}
+.left .paragraph-block p{margin-bottom:0}
+.para-label{font-weight:800;color:#1d3557;margin-right:6px}
+.handle{width:9px;flex-shrink:0;background:#e0e0e0;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;display:flex;align-items:center;justify-content:center}
+.handle::after{content:'⋮';font-size:18px;color:#bbb;pointer-events:none}
+.handle:hover,.handle.active{background:#c8102e}
+.handle:hover::after,.handle.active::after{color:#fff}
+.right{flex:1;min-width:300px;overflow-y:auto;padding:22px 26px}
+.right h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.instr{font-size:13px;color:#333;line-height:1.55;margin-bottom:18px;padding:10px 14px;background:#fafaf8;border-left:3px solid #c8102e}
+.stmt-ref-box{background:#fafafa;border:1px solid #d4d4d4;border-radius:4px;padding:12px 14px;margin-bottom:16px;font-size:13px;line-height:1.65}
+.stmt-ref-box div{margin-bottom:5px}
+.stmt-ref-box div:last-child{margin-bottom:0}
+.qblock{margin-bottom:14px;scroll-margin-top:20px}
+.match-row{display:grid;grid-template-columns:48px minmax(0,1fr) 150px;align-items:stretch;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff}
+.match-row .qnum{min-height:54px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.match-row .person{padding:10px 12px;font-weight:600;line-height:1.45;display:flex;align-items:center}
+.q-select{font-size:13px;border:1.5px solid #ccc;border-radius:3px;padding:6px 8px;outline:none;cursor:pointer;background:#fff;align-self:center;margin:8px;font-weight:600}
+.q-select:focus{border-color:#c8102e}
+.summary-box{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2.15;margin-bottom:22px}
+.summary-box p{margin-bottom:12px}
+.summary-box p:last-child{margin-bottom:0}
+.word-input{width:140px;border:1.5px solid #ccc;border-radius:3px;padding:4px 8px;outline:none;font-size:14px;text-align:center;background:#fff;margin:0 4px;vertical-align:middle}
+.word-input:focus{border-color:#c8102e}
+.inline-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #888;border-radius:2px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 3px;background:#eef3f9}
+.mcq-card{border:1px solid #c7c7c7;border-radius:4px;background:#fff;margin-bottom:16px;overflow:hidden;scroll-margin-top:20px}
+.mcq-title{padding:11px 14px;background:#fafafa;border-bottom:1px solid #e1e1e1;font-weight:700;line-height:1.45}
+.mcq-options{padding:8px 10px 10px}
+.mcq-opt{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;margin:6px 0;padding:8px 10px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:.12s;font-size:13px;line-height:1.45;user-select:none}
+.mcq-opt:hover{border-color:#888;background:#f7f7f7}
+.mcq-opt .letter{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #999;border-radius:2px;background:#fff;font-weight:800}
+.mcq-opt.selected{border-color:#c8102e;background:#fff4f4}
+.mcq-opt.selected .letter{border-color:#c8102e;color:#c8102e;background:#fff}
+.bot{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:8px 18px;border-top:1px solid #ccc;background:#fff;flex-shrink:0;position:relative;z-index:30;overflow-x:auto}
+.bot-left{display:flex;align-items:center;gap:3px;flex-wrap:wrap;min-width:0}
+.plabel{font-size:13px;font-weight:700;color:#333;margin-right:6px}
+.dot{width:23px;height:23px;border:1.5px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer;border-radius:2px;color:#555;background:#fff;transition:all .15s}
+.dot:hover{background:#f0f0f0;border-color:#888}
+.dot.ans{background:#555;color:#fff;border-color:#555}
+.dot.cur{border:2.5px solid #c8102e!important;color:#c8102e!important;background:#fff!important}
+.navbtns{display:flex;gap:6px;flex-shrink:0;position:relative;z-index:40;margin-left:4px}
+.nav{width:38px;height:34px;background:#555;color:#fff;border:none;font-size:18px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:#333}
+.nav:disabled{background:#ccc;cursor:not-allowed}
+.hl-yellow{background:#fff176;border-radius:2px}
+.hl-note{background:#b3e5fc;border-radius:2px;position:relative}
+.hl-note::after{content:attr(data-note);display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#333;color:#fff;font-size:12px;line-height:1.45;padding:6px 10px;border-radius:4px;white-space:pre-wrap;max-width:240px;z-index:600;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.hl-note:hover::after{display:block}
+.ctx-menu{position:fixed;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:8999;min-width:140px;overflow:hidden;display:none}
+.ctx-menu.show{display:block}
+.ctx-item{padding:10px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;user-select:none}
+.ctx-item:hover{background:#f5f5f5}
+.ctx-sep{height:1px;background:#eee}
+.note-dialog{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9500;display:none;align-items:center;justify-content:center}
+.note-dialog.show{display:flex}
+.note-box{background:#fff;border-radius:4px;padding:22px 24px;width:340px;max-width:92vw;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+.note-box h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.note-box textarea{width:100%;height:90px;border:1px solid #ccc;border-radius:3px;padding:8px;font-size:13px;font-family:Arial,sans-serif;resize:none;outline:none}
+.note-btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.note-btns button{padding:7px 18px;border:none;border-radius:2px;font-size:13px;cursor:pointer;font-weight:600}
+.note-save{background:#c8102e;color:#fff}
+.note-cancel{background:#eee;color:#333}
+.confirm-dialog{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8500;align-items:center;justify-content:center;padding:16px}
+.confirm-dialog.on{display:flex}
+.confirm-box{background:#fff;border-radius:4px;padding:24px 28px;max-width:400px;width:100%;box-shadow:0 10px 36px rgba(0,0,0,.25)}
+.confirm-box h3{font-size:16px;font-weight:700;color:#1d3557;margin-bottom:8px}
+.confirm-box p{font-size:13.5px;color:#444;line-height:1.5;margin-bottom:18px}
+.confirm-actions{display:flex;justify-content:flex-end;gap:10px}
+.btn-sec{background:#e5e7eb;color:#222;border:none;padding:8px 16px;font-size:13px;font-weight:700;border-radius:3px;cursor:pointer}
+.btn-pri{background:#c8102e;color:#fff;border:none;padding:8px 18px;font-size:13px;font-weight:700;border-radius:3px;cursor:pointer}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:7000;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.revbox{background:#fff;border-radius:4px;padding:28px 32px;max-width:760px;width:93%;max-height:86vh;overflow-y:auto}
+.revbox h2{font-size:18px;font-weight:700;color:#c8102e;margin-bottom:18px}
+.scorecard{background:#f9f9f6;border:1px solid #ccc;padding:18px 22px;border-radius:4px;margin-bottom:20px}
+.score-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.band{font-size:42px;font-weight:900;color:#c8102e;line-height:1}
+.level-badge{background:#1d3557;color:#fff;padding:7px 14px;border-radius:4px;font-size:14px;font-weight:800}
+.level-desc{font-size:13px;color:#444;line-height:1.5;margin-top:8px}
+.correct-list-box{background:#eef6f0;border:1px solid #b7dfc4;border-radius:4px;padding:12px 14px;margin-bottom:18px;font-size:13px;color:#1b4332;line-height:1.55}
+.ritem{margin-bottom:12px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:3px;font-size:13px}
+.ritem .rlabel{font-size:11px;font-weight:700;text-transform:uppercase;color:#999;margin-bottom:4px}
+.ok-lbl{color:#28a745;font-weight:700}
+.bad-lbl{color:#c8102e;font-weight:700}
+.explain-box{margin-top:9px;padding:10px 12px;background:#f7f9fb;border-left:3px solid #1d3557;border-radius:2px;line-height:1.55;color:#333}
+.explain-box b{color:#1d3557}
+.close-btn{background:#c8102e;color:#fff;border:none;padding:10px 28px;font-size:14px;cursor:pointer;border-radius:2px;margin-top:16px;font-weight:700}
+@media(max-width:760px){
+  .topbar{padding:0 8px}
+  .tid{display:none}
+  .topbar-right{gap:6px}
+  .timer{padding:5px 8px;font-size:13px}
+  .finish-btn{padding:7px 12px;font-size:12px}
+  .split{display:block;overflow-y:auto}
+  .left,.right{width:100%!important;min-width:0!important;overflow:visible;padding:18px}
+  .handle{display:none}
+  .bot{padding:7px 8px}
+  .dot{width:20px;height:20px;font-size:8px}
+  .nav{width:34px;height:30px;font-size:16px}
+  .match-row{grid-template-columns:42px minmax(0,1fr) 115px}
+}
+</style>
+</head>
+<body>
+<div class="promo-bar">
+  <span>CEFR Reading – Test 4 (Parts 1–5)</span>
+  <a href="https://t.me/akbarov_oo2" target="_blank" rel="noopener noreferrer">@akbarov_oo2</a>
+</div>
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">CEFR</div>
+    <span class="tid" id="tidDisplay">Test taker ID: STUDENT</span>
+  </div>
+  <div class="topbar-right">
+    <div class="timer" id="timerBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+      <span id="timerTxt">00:00</span>
+    </div>
+    <button class="finish-btn" id="finishTestBtn" onclick="openFinishConfirm()">Finish Test</button>
+  </div>
+</div>
+<div class="part-hdr">
+  <div>
+    <strong id="partTitle">TEST 4 – PART 1 (Questions 1–6)</strong>
+    <span id="partSub">Read the text. Fill in each gap with ONE word. You must use a word which is somewhere in the rest of the text.</span>
+  </div>
+  <div class="part-tabs">
+    <button class="part-tab active" id="tab1" onclick="switchPart(1)">Part 1 (1–6)</button>
+    <button class="part-tab" id="tab2" onclick="switchPart(2)">Part 2 (7–14)</button>
+    <button class="part-tab" id="tab3" onclick="switchPart(3)">Part 3 (15–20)</button>
+    <button class="part-tab" id="tab4" onclick="switchPart(4)">Part 4 (21–29)</button>
+    <button class="part-tab" id="tab5" onclick="switchPart(5)">Part 5 (30–35)</button>
+  </div>
+</div>
+<div class="split" id="splitWrap">
+  <div class="left" id="passagePane"></div>
+  <div class="handle" id="dragHandle"></div>
+  <div class="right" id="qPane"></div>
+</div>
+<div class="bot">
+  <div class="bot-left" id="dotsBar"></div>
+  <div class="navbtns">
+    <button class="nav" id="btnPrev" onclick="navQ(-1)">←</button>
+    <button class="nav" id="btnNext" onclick="navQ(1)">→</button>
+  </div>
+</div>
+<div class="confirm-dialog" id="finishConfirm">
+  <div class="confirm-box">
+    <h3>Finish Test 4 Reading?</h3>
+    <p>Once you finish the test, the test ends, the timer stops, and your score, correct items, and CEFR level are shown.</p>
+    <div class="confirm-actions">
+      <button class="btn-sec" onclick="closeFinishConfirm()">Cancel</button>
+      <button class="btn-pri" onclick="confirmFinishTest()">Finish Test</button>
+    </div>
+  </div>
+</div>
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" id="ctxHL" onclick="doHighlight()">🖊&nbsp; Highlight</div>
+  <div class="ctx-sep" id="ctxSep1"></div>
+  <div class="ctx-item" id="ctxNote" onclick="openNoteDialog()">📝&nbsp; Note</div>
+  <div class="ctx-sep" id="ctxSep2" style="display:none"></div>
+  <div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑&nbsp; Clear</div>
+</div>
+<div class="note-dialog" id="noteDialog">
+  <div class="note-box">
+    <h4>📝 Add Note</h4>
+    <textarea id="noteText" placeholder="Type your note here…"></textarea>
+    <div class="note-btns">
+      <button class="note-cancel" onclick="closeNote()">Cancel</button>
+      <button class="note-save" onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="revbox">
+    <h2>📋 Test 4 Results</h2>
+    <div class="scorecard" id="scoreCard"></div>
+    <div class="correct-list-box" id="correctSummaryBox"></div>
+    <div id="revItems"></div>
+    <button class="close-btn" onclick="closeReview()">✕ Close</button>
+  </div>
+</div>
+<script>
+const PARTS = {
+  1: {
+    title: "TEST 4 – PART 1 (Questions 1–6)",
+    sub: "Read the text. Fill in each gap with ONE word. You must use a word which is somewhere in the rest of the text.",
+    passage: `<h2>The Benefits of Regular Exercise</h2>
+<div class="paragraph-block"><p>Regular exercise is very important for a healthy body and a happy mind. It's not just about looking good or being strong for appearance; it's about how you feel every single day, inside and out. When you exercise, your <b>(1) ....................</b> gets more energy, helping you do much more. This simple habit truly makes you feel <b>(2) ....................</b> overall and keeps your body always ready for any challenge.</p></div>
+<div class="paragraph-block"><p>When you <b>(3) ....................</b>, your body gets much stronger. Your heart becomes very healthy, and your bones also get very strong. Regular exercise helps control your weight and gives you much more <b>(4) ....................</b> every day. This keeps your body healthy for a very long time. A strong body helps you feel truly good about yourself and ready for an active life. So, exercise is key for a <b>(5) ....................</b> body.</p></div>
+<div class="paragraph-block"><p>Exercise is also very good for your mind. It truly helps you <b>(6) ....................</b> less worried and much happier. When you exercise, your brain releases special chemicals making you feel good and calm, improving your mood. This truly helps your mind stay clear and focused. So, regular exercise gives your mind more energy and helps you feel healthy and good daily.</p></div>`,
+    questions: `<h3>Questions 1–6</h3>
+<div class="instr">Read the text. Fill in each gap with <b>ONE word</b>. You must use a word which is somewhere in the rest of the text.</div>
+<div class="summary-box">
+  <p>Regular exercise is very important for a healthy body and a happy mind. It's not just about looking good or being strong for appearance; it's about how you feel every single day, inside and out. When you exercise, your <span class="inline-qnum" id="qb-1">1</span><input type="text" class="word-input answer-input" data-q="q1" placeholder="1" autocomplete="off"> gets more energy, helping you do much more. This simple habit truly makes you feel <span class="inline-qnum" id="qb-2">2</span><input type="text" class="word-input answer-input" data-q="q2" placeholder="2" autocomplete="off"> overall and keeps your body always ready for any challenge.</p>
+  <p>When you <span class="inline-qnum" id="qb-3">3</span><input type="text" class="word-input answer-input" data-q="q3" placeholder="3" autocomplete="off">, your body gets much stronger. Your heart becomes very healthy, and your bones also get very strong. Regular exercise helps control your weight and gives you much more <span class="inline-qnum" id="qb-4">4</span><input type="text" class="word-input answer-input" data-q="q4" placeholder="4" autocomplete="off"> every day. This keeps your body healthy for a very long time. A strong body helps you feel truly good about yourself and ready for an active life. So, exercise is key for a <span class="inline-qnum" id="qb-5">5</span><input type="text" class="word-input answer-input" data-q="q5" placeholder="5" autocomplete="off"> body.</p>
+  <p>Exercise is also very good for your mind. It truly helps you <span class="inline-qnum" id="qb-6">6</span><input type="text" class="word-input answer-input" data-q="q6" placeholder="6" autocomplete="off"> less worried and much happier. When you exercise, your brain releases special chemicals making you feel good and calm, improving your mood. This truly helps your mind stay clear and focused. So, regular exercise gives your mind more energy and helps you feel healthy and good daily.</p>
+</div>`
+  },
+  2: {
+    title: "TEST 4 – PART 2 (Questions 7–14)",
+    sub: "Read the texts 7–14 and the statements A–J. Decide which statement matches each text.",
+    passage: `<h2>Theater Shows – Texts 7–14</h2>
+<div class="paragraph-block"><p><span class="para-label">7.</span>I saw <i>The Clockmaker's Secret</i> last night, and I didn't expect to enjoy it as much as I did. The stage design was beautiful, especially the way lights and sound matched the story. The lead actress was incredible—she made me believe every word. The plot was a bit slow at times, but the ending was powerful and emotional. I couldn't stop thinking about it all the way home.</p></div>
+<div class="paragraph-block"><p><span class="para-label">8.</span><i>Moonlight on Fifth</i> was my first visit to this little theater, and it was unforgettable. The actors played multiple characters, switching costumes and accents with great skill. There wasn't much scenery, but it didn't matter—the talent carried the entire performance. The show made me laugh out loud and feel amazed. I didn't expect such range in such a small space.</p></div>
+<div class="paragraph-block"><p><span class="para-label">9.</span>My favorite this season was definitely <i>Not So Silent</i>. It was fast, silly, and full of jokes. The actors involved the crowd, and some people even got up on stage. The whole room was laughing most of the time. If you want to just have fun and forget your worries, this is the one. The energy in the room was completely contagious throughout the night.</p></div>
+<div class="paragraph-block"><p><span class="para-label">10.</span>We went to <i>Through the Fog</i> last Friday. It was an experimental show with no speaking—only movement and music. At first it felt strange, but by the end it made perfect sense. The emotion came through clearly. Not everyone will enjoy it, but I found it brave and creative. I've never seen silence used that powerfully in live performance before.</p></div>
+<div class="paragraph-block"><p><span class="para-label">11.</span>I brought my niece to see <i>The Little Cloud</i>, and it was perfect for kids. The colors, music, and dancing were so exciting that she couldn't stop clapping. There were even chances for children to join in. It lasted just the right amount of time, too—not too long. She talked about it the whole way home and asked to go again.</p></div>
+<div class="paragraph-block"><p><span class="para-label">12.</span>We saw <i>Voices in the Light</i> on opening night, and it was beautiful. The show featured actors speaking alongside live musicians. The timing between words and sound was exact and made it feel almost like a dream. I had never seen something so carefully coordinated. It felt more like poetry in motion than regular acting.</p></div>
+<div class="paragraph-block"><p><span class="para-label">13.</span>I saw <i>Steel Walls</i> at a university theater. The actors played soldiers in a bunker during wartime. There were long silences, dim lighting, and sudden loud noises. It wasn't easy to watch, but it felt very real. The show stayed with me long after I left the room.</p></div>
+<div class="paragraph-block"><p><span class="para-label">14.</span><i>Curtain Calls</i> was like a backstage comedy. It showed actors before and after scenes, dealing with mistakes and drama. There were lots of in-jokes about theater life, but it was funny even for people like me. The audience laughed a lot, especially during the fake stage fights.</p></div>`,
+    questions: `<h3>Questions 7–14</h3>
+<div class="instr">Read the texts <b>7–14</b> and the statements <b>A–J</b>. Match each text (<b>7–14</b>) with the correct statement (<b>A–J</b>). There are <b>TWO</b> extra statements which you do not need to use.</div>
+<div class="stmt-ref-box">
+  <div><b>A</b> – A behind-the-scenes comedy with humor that works even for non-actors.</div>
+  <div><b>B</b> – A lively and colorful show designed to keep young audiences fully engaged.</div>
+  <div><b>C</b> – A strong central performance and thoughtful effects made the show deeply moving.</div>
+  <div><b>D</b> – A story told in small pieces that grows in power toward the end.</div>
+  <div><b>E</b> – A tense war story with stark moments and a heavy atmosphere.</div>
+  <div><b>F</b> – A wordless performance that expresses feeling through motion and bold choices.</div>
+  <div><b>G</b> – A playful comedy where the audience feels like part of the action.</div>
+  <div><b>H</b> – A solo performance that held attention using pure emotion and simplicity.</div>
+  <div><b>I</b> – A clever use of cast versatility turned a simple stage into something magical.</div>
+  <div><b>J</b> – A mix of speech and live music made the show feel dreamlike.</div>
+</div>
+<div class="match-row qblock" id="qb-7"><div class="qnum">7</div><div class="person">Text 7 (The Clockmaker's Secret)</div><select class="q-select answer-select" data-q="q7"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select></div>
+<div class="match-row qblock" id="qb-8"><div class="qnum">8</div><div class="person">Text 8 (Moonlight on Fifth)</div><select class="q-select answer-select" data-q="q8"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select></div>
+<div class="match-row qblock" id="qb-9"><div class="qnum">9</div><div class="person">Text 9 (Not So Silent)</div><select class="q-select answer-select" data-q="q9"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select></div>
+<div class="match-row qblock" id="qb-10"><div class="qnum">10</div><div class="person">Text 10 (Through the Fog)</div><select class="q-select answer-select" data-q="q10"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select></div>
+<div class="match-row qblock" id="qb-11"><div class="qnum">11</div><div class="person">Text 11 (The Little Cloud)</div><select class="q-select answer-select" data-q="q11"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select></div>
+<div class="match-row qblock" id="qb-12"><div class="qnum">12</div><div class="person">Text 12 (Voices in the Light)</div><select class="q-select answer-select" data-q="q12"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select></div>
+<div class="match-row qblock" id="qb-13"><div class="qnum">13</div><div class="person">Text 13 (Steel Walls)</div><select class="q-select answer-select" data-q="q13"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select></div>
+<div class="match-row qblock" id="qb-14"><div class="qnum">14</div><div class="person">Text 14 (Curtain Calls)</div><select class="q-select answer-select" data-q="q14"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option></select></div>`
+  },
+  3: {
+    title: "TEST 4 – PART 3 (Questions 15–20)",
+    sub: "Read the text and choose the correct heading for each paragraph from the list of headings below.",
+    passage: `<h2>Climate Change</h2>
+<div class="paragraph-block"><p><span class="para-label">I.</span>Climate change has led to the creation of new international agreements. Governments around the world are negotiating ways to reduce greenhouse gas emissions while still supporting their economies. Agreements like the Paris Accord encourage nations to set emission reduction targets and share strategies. However, some countries struggle to meet these goals due to political or economic challenges. Critics argue that stronger enforcement mechanisms are needed to ensure compliance. Still, these global agreements represent important steps toward collective action. Without international cooperation, addressing climate change is much more difficult because the problem affects the entire planet, not just one nation.</p></div>
+<div class="paragraph-block"><p><span class="para-label">II.</span>Climate change affects global economies in both direct and indirect ways. Natural disasters like floods, wildfires, and hurricanes cause billions in damages each year. Food production is also impacted when droughts or temperature shifts reduce crop yields. Insurance companies are adjusting their policies, and governments are spending more on disaster relief. Some industries, such as renewable energy, are growing rapidly, while others that rely on fossil fuels face pressure to change. Economists warn that without preventive measures, climate-related costs will continue to rise. Understanding these ripple effects is crucial for planning and building more resilient economic systems worldwide.</p></div>
+<div class="paragraph-block"><p><span class="para-label">III.</span>Scientists rely on technology to track the effects of climate change. Satellite imagery helps monitor changes in ice caps, sea levels, and forest health. Data from remote sensors provides real-time updates about temperature and air quality. These tools allow researchers to build accurate climate models that predict future conditions. Technological advancements have also improved weather forecasting and early warning systems for extreme events. Collecting and analyzing large amounts of environmental data helps policymakers make informed decisions. Without these technological resources, it would be much harder to understand the long-term impact of climate shifts or develop effective strategies.</p></div>
+<div class="paragraph-block"><p><span class="para-label">IV.</span>As climate conditions worsen, more people are being forced to leave their homes due to environmental reasons. Rising sea levels threaten coastal communities, while droughts make farming impossible in some areas. These changes lead to a new category of migrants sometimes called "climate refugees." Unlike traditional refugees who flee war or persecution, these individuals move because of environmental threats. Currently, international law does not clearly protect people displaced by climate change. Policymakers are debating how to handle this issue fairly. Climate-driven migration is expected to increase, creating complex social, legal, and humanitarian challenges for the future.</p></div>
+<div class="paragraph-block"><p><span class="para-label">V.</span>Scientists and inventors are developing new solutions to help slow climate change. Renewable energy technologies like solar panels and wind turbines reduce dependence on fossil fuels. Engineers are also working on carbon capture systems that remove emissions from the air. In agriculture, innovations such as drought-resistant crops are helping farmers adapt to changing conditions. Some cities are investing in green infrastructure, like parks and rooftop gardens, to cool urban areas naturally. These technological advances offer hope for reducing climate impact while supporting economic growth. Encouraging innovation is an essential part of creating a sustainable future for the planet.</p></div>
+<div class="paragraph-block"><p><span class="para-label">VI.</span>People respond to climate change in many different ways, and psychology plays an important role. Some individuals feel overwhelmed and avoid the topic, while others become motivated to take action. Studies show that people are more likely to engage with climate issues when they see local impacts, such as rising temperatures or severe storms. Communication strategies that focus on solutions rather than fear are more effective at encouraging public involvement. Understanding human behavior is critical for designing policies and outreach programs. Addressing the psychological side of climate change helps build support for environmental action across diverse communities.</p></div>`,
+    questions: `<h3>Questions 15–20</h3>
+<div class="instr">Read the text and choose the correct heading for each paragraph from the list of headings below. There are more headings than paragraphs, so you will not use all of them. You cannot use any heading more than once.<br><br>
+<b>List of Headings:</b><br>
+<b>A</b> Global Rulemaking and Cooperation<br>
+<b>B</b> Financial Stability and Environmental Change<br>
+<b>C</b> Personal Responsibility in Climate Action<br>
+<b>D</b> Social Dynamics of Displacement<br>
+<b>E</b> Technological Observation and Prediction<br>
+<b>F</b> Scientific Progress for Sustainable Futures<br>
+<b>G</b> Emotional and Cognitive Reactions<br>
+<b>H</b> Wildlife Shifts and Ecosystem Balance</div>
+<div class="match-row qblock" id="qb-15"><div class="qnum">15</div><div class="person">Paragraph I</div><select class="q-select answer-select" data-q="q15"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-16"><div class="qnum">16</div><div class="person">Paragraph II</div><select class="q-select answer-select" data-q="q16"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-17"><div class="qnum">17</div><div class="person">Paragraph III</div><select class="q-select answer-select" data-q="q17"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-18"><div class="qnum">18</div><div class="person">Paragraph IV</div><select class="q-select answer-select" data-q="q18"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-19"><div class="qnum">19</div><div class="person">Paragraph V</div><select class="q-select answer-select" data-q="q19"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>
+<div class="match-row qblock" id="qb-20"><div class="qnum">20</div><div class="person">Paragraph VI</div><select class="q-select answer-select" data-q="q20"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select></div>`
+  },
+  4: {
+    title: "TEST 4 – PART 4 (Questions 21–29)",
+    sub: "Read the following text for questions 21–29.",
+    passage: `<h2>The Psychology of Memory</h2>
+<div class="paragraph-block"><p>Memory is a fundamental part of human cognition that allows individuals to store and recall information. Without memory, people would be unable to develop language, solve problems, or form personal identities. It plays a central role in learning, decision-making, and social interaction. Psychologists and neuroscientists study memory to better understand how the brain processes and retains information. This research is essential not only for understanding individual mental function but also for revealing how knowledge and culture are passed between generations. By exploring memory, scientists gain insight into both human capabilities and the limitations of the mind.</p></div>
+<div class="paragraph-block"><p>Memory generally operates through three major stages: encoding, storage, and retrieval. Encoding refers to the initial process of perceiving information and converting it into a form the brain can use. This can happen through reading, observing, or listening. Storage involves maintaining this encoded information over time, keeping it available for future use. Retrieval is the act of accessing stored information when needed. Memory failures can occur at any of these stages, leading to forgetting. Understanding how each stage works helps researchers identify ways to improve memory and treat disorders associated with memory loss or dysfunction.</p></div>
+<div class="paragraph-block"><p>Memory is further classified into different types depending on function and duration. Sensory memory captures brief impressions of environmental stimuli, such as the sound of footsteps or a visual image. Short-term memory, also known as working memory, temporarily stores information for immediate tasks, such as doing mental calculations or following directions. Long-term memory retains information over extended periods and includes two main categories: semantic memory and episodic memory. Semantic memory refers to facts and general knowledge, while episodic memory involves personal experiences. These systems work together to create a continuous sense of self.</p></div>
+<div class="paragraph-block"><p>Several brain regions play a key role in memory formation and recall. The hippocampus is especially important for converting short-term memories into long-term ones. The amygdala is involved in emotional memories, helping people remember events linked to strong feelings like fear or happiness. The prefrontal cortex manages working memory, allowing individuals to process information in real time. Damage to any of these areas can result in memory problems. Conditions such as Alzheimer's disease, traumatic brain injury, or stroke can severely impair a person's ability to store or retrieve memories, affecting daily functioning and quality of life.</p></div>
+<div class="paragraph-block"><p>Various factors influence how well memory works. Sleep is critical for memory consolidation, the process of stabilizing new information. During sleep, the brain strengthens neural connections made during the day. Stress can both help and harm memory depending on intensity and duration. Moderate stress may improve attention and encoding, while chronic stress damages brain regions involved in memory. Diet and exercise also affect memory. A healthy lifestyle supports brain function and reduces the risk of cognitive decline. Mental stimulation, such as learning new skills or engaging in puzzles, is another important way to maintain memory health across the lifespan.</p></div>
+<div class="paragraph-block"><p>Memory is not always accurate. People frequently experience memory distortion, recalling events differently from how they actually happened. Sometimes individuals create false memories—detailed recollections of events that never occurred. These inaccuracies can result from suggestion, imagination, or blending real events with fictional information. Memory errors are especially important to understand in areas such as eyewitness testimony, where legal outcomes may depend on the accuracy of a witness's memory. Researchers study these phenomena to develop strategies that reduce the risk of false memories and improve the reliability of recollection in critical situations.</p></div>
+<div class="paragraph-block"><p>Scientific advances continue to improve understanding of how memory functions. Brain imaging technologies like fMRI and PET scans allow researchers to observe memory-related activity in real time. Cognitive training programs help improve memory skills in children, adults, and older individuals. Pharmacological studies explore medications that may enhance memory or slow the progression of memory disorders. These developments offer promising treatments for diseases such as Alzheimer's and other forms of dementia. By combining neuroscience, psychology, and technology, scientists aim to better support individuals with memory impairments and expand knowledge of the human mind.</p></div>
+<div class="paragraph-block"><p>Memory research has applications far beyond medicine. In education, understanding how people encode and retrieve information leads to more effective teaching methods. In the workplace, memory studies guide training programs and improve employee learning. In technology, artificial intelligence systems are being developed to mimic human memory processes, advancing fields like robotics and machine learning. Memory also shapes culture and society by preserving history, language, and tradition. As scientific exploration of memory continues, it will remain one of the most important areas of research, influencing numerous aspects of daily life and human progress.</p></div>`,
+    questions: `<h3>Questions 21–24</h3>
+<div class="instr">For questions <b>21–24</b>, choose the correct answer <b>A, B, C, or D</b>.</div>
+<div class="mcq-card qblock" id="qb-21"><div class="mcq-title">21 Psychologists study memory to...</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q21" data-val="A" onclick="pickMCQ('q21','A')"><div class="letter">A</div><div style="padding-left:10px">develop quicker systems for data processing.</div></div>
+  <div class="mcq-opt" data-q="q21" data-val="B" onclick="pickMCQ('q21','B')"><div class="letter">B</div><div style="padding-left:10px">create artificial replacements for brain functions.</div></div>
+  <div class="mcq-opt" data-q="q21" data-val="C" onclick="pickMCQ('q21','C')"><div class="letter">C</div><div style="padding-left:10px">discover methods to completely eliminate forgetting.</div></div>
+  <div class="mcq-opt" data-q="q21" data-val="D" onclick="pickMCQ('q21','D')"><div class="letter">D</div><div style="padding-left:10px">Analyze how the brain preserves information</div></div>
+</div></div>
+<div class="mcq-card qblock" id="qb-22"><div class="mcq-title">22 Long-term memory includes...</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q22" data-val="A" onclick="pickMCQ('q22','A')"><div class="letter">A</div><div style="padding-left:10px">only repeated information.</div></div>
+  <div class="mcq-opt" data-q="q22" data-val="B" onclick="pickMCQ('q22','B')"><div class="letter">B</div><div style="padding-left:10px">facts and personal experiences.</div></div>
+  <div class="mcq-opt" data-q="q22" data-val="C" onclick="pickMCQ('q22','C')"><div class="letter">C</div><div style="padding-left:10px">tasks done automatically.</div></div>
+  <div class="mcq-opt" data-q="q22" data-val="D" onclick="pickMCQ('q22','D')"><div class="letter">D</div><div style="padding-left:10px">images seen for one second.</div></div>
+</div></div>
+<div class="mcq-card qblock" id="qb-23"><div class="mcq-title">23 Sleep is important because it...</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q23" data-val="A" onclick="pickMCQ('q23','A')"><div class="letter">A</div><div style="padding-left:10px">strengthens recently learned material</div></div>
+  <div class="mcq-opt" data-q="q23" data-val="B" onclick="pickMCQ('q23','B')"><div class="letter">B</div><div style="padding-left:10px">reduces the strength of brain connections.</div></div>
+  <div class="mcq-opt" data-q="q23" data-val="C" onclick="pickMCQ('q23','C')"><div class="letter">C</div><div style="padding-left:10px">removes unwanted information from memory.</div></div>
+  <div class="mcq-opt" data-q="q23" data-val="D" onclick="pickMCQ('q23','D')"><div class="letter">D</div><div style="padding-left:10px">prevents the brain from continuing to function.</div></div>
+</div></div>
+<div class="mcq-card qblock" id="qb-24"><div class="mcq-title">24 Chronic stress may...</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q24" data-val="A" onclick="pickMCQ('q24','A')"><div class="letter">A</div><div style="padding-left:10px">enhance the function of every memory type.</div></div>
+  <div class="mcq-opt" data-q="q24" data-val="B" onclick="pickMCQ('q24','B')"><div class="letter">B</div><div style="padding-left:10px">produce no noticeable change in the brain.</div></div>
+  <div class="mcq-opt" data-q="q24" data-val="C" onclick="pickMCQ('q24','C')"><div class="letter">C</div><div style="padding-left:10px">harm specific regions that control memory.</div></div>
+  <div class="mcq-opt" data-q="q24" data-val="D" onclick="pickMCQ('q24','D')"><div class="letter">D</div><div style="padding-left:10px">boost a person's ability to remember details.</div></div>
+</div></div>
+<h3 style="margin-top:24px">Questions 25–29</h3>
+<div class="instr">For questions <b>25–29</b>, decide if the following statements agree with the information given in the text.</div>
+<div class="match-row qblock" id="qb-25"><div class="qnum">25</div><div class="person">Sensory memory stores detailed information for years.</div><select class="q-select answer-select" data-q="q25"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>
+<div class="match-row qblock" id="qb-26"><div class="qnum">26</div><div class="person">Failures in different memory phases can cause information to be lost.</div><select class="q-select answer-select" data-q="q26"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>
+<div class="match-row qblock" id="qb-27"><div class="qnum">27</div><div class="person">Scientists have found a way to stop memory loss completely.</div><select class="q-select answer-select" data-q="q27"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>
+<div class="match-row qblock" id="qb-28"><div class="qnum">28</div><div class="person">In law, knowing how memory fails is important because witness statements can affect verdicts.</div><select class="q-select answer-select" data-q="q28"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>
+<div class="match-row qblock" id="qb-29"><div class="qnum">29</div><div class="person">The exploration of memory will no longer be a primary area of research.</div><select class="q-select answer-select" data-q="q29"><option value="">—</option><option value="True">A True</option><option value="False">B False</option><option value="No Information">C No Information</option></select></div>`
+  },
+  5: {
+    title: "TEST 4 – PART 5 (Questions 30–35)",
+    sub: "Read the following text for questions 30–35.",
+    passage: `<h2>Smart Cities</h2>
+<div class="paragraph-block"><p>The concept of smart cities has evolved significantly, envisioning urban areas that leverage advanced technology to enhance liveability, resource efficiency, and sustainability. These cities integrate digital solutions across various domains to improve the quality of life for residents and optimize municipal operations. From intelligent infrastructure to data-driven public services, smart cities represent a future where technology is seamlessly woven into the urban fabric, addressing complex challenges like population growth and environmental impact in innovative ways.</p></div>
+<div class="paragraph-block"><p>At the core of smart cities are several key technological components. The Internet of Things (IoT), with its network of interconnected sensors embedded in infrastructure, collects vast amounts of real-time data on everything from traffic flow to waste levels. This data is then processed and analyzed using big data analytics and Artificial Intelligence (AI) to identify patterns and inform decision-making. Ubiquitous high-speed connectivity, like 5G and emerging 6G networks, enables the seamless transmission of this critical information.</p></div>
+<div class="paragraph-block"><p>One of the most touted advantages of smart cities lies in their environmental benefits. Intelligent energy grids can optimize power distribution and reduce consumption, while smart waste management systems can significantly lower landfill volumes and collection costs. Real-time monitoring of air and water quality allows for rapid responses to pollution events. Furthermore, optimized public transport and smart traffic management reduce carbon emissions, contributing substantially to urban sustainability goals and a greener future.</p></div>
+<div class="paragraph-block"><p>Beyond environmental gains, smart cities promise substantial social and quality of life improvements. Enhanced public safety is achieved through intelligent surveillance and rapid emergency response systems. Smart transportation networks reduce congestion and commute times, improving daily efficiency. Data-driven insights can lead to more responsive public services in areas like healthcare and education. Moreover, digital platforms can foster greater citizen engagement, allowing residents to participate more actively in urban governance and community development initiatives.</p></div>
+<div class="paragraph-block"><p>However, the rapid digital transformation of cities introduces significant challenges, particularly concerning data privacy and security. The pervasive collection of personal data from citizens, often without explicit consent, raises concerns about surveillance and potential misuse. Robust cybersecurity measures are essential to protect critical urban infrastructure from cyberattacks. Balancing the immense benefits of data-driven insights with the fundamental right to individual privacy remains a complex ethical and technical tightrope for smart city planners.</p></div>`,
+    questions: `<h3>Questions 30–33</h3>
+<div class="instr">For questions <b>30–33</b>, fill in the missing information in the numbered spaces. Write <b>no more than ONE WORD and / or A NUMBER</b> for each question.</div>
+<div class="summary-box">
+  <p>Smart cities utilize technology to boost urban <span class="inline-qnum" id="qb-30">30</span><input type="text" class="word-input answer-input" data-q="q30" placeholder="30" autocomplete="off">, operational effectiveness, and lasting resilience by integrating digital tools and relying on sensors, big data, and AI. They offer key <span class="inline-qnum" id="qb-31">31</span><input type="text" class="word-input answer-input" data-q="q31" placeholder="31" autocomplete="off"> benefits by optimizing resources and reducing pollution, alongside social improvements like better safety and public services. However, challenges arise from extensive <span class="inline-qnum" id="qb-32">32</span><input type="text" class="word-input answer-input" data-q="q32" placeholder="32" autocomplete="off"> gathering, impacting privacy and security, and the digital divide risking inequality. Ultimately, the <span class="inline-qnum" id="qb-33">33</span><input type="text" class="word-input answer-input" data-q="q33" placeholder="33" autocomplete="off"> of smart cities hinges on ethical management and citizen involvement for genuine well-being and sustainability.</p>
+</div>
+<h3 style="margin-top:24px">Questions 34–35</h3>
+<div class="instr">For questions <b>34–35</b>, choose the correct answer <b>A, B, C, or D</b>.</div>
+<div class="mcq-card qblock" id="qb-34"><div class="mcq-title">34 What is a key feature of smart cities?</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q34" data-val="A" onclick="pickMCQ('q34','A')"><div class="letter">A</div><div style="padding-left:10px">They only rely on advanced new technology.</div></div>
+  <div class="mcq-opt" data-q="q34" data-val="B" onclick="pickMCQ('q34','B')"><div class="letter">B</div><div style="padding-left:10px">They aim to resolve all existing urban problems.</div></div>
+  <div class="mcq-opt" data-q="q34" data-val="C" onclick="pickMCQ('q34','C')"><div class="letter">C</div><div style="padding-left:10px">They primarily cause many privacy concerns for users.</div></div>
+  <div class="mcq-opt" data-q="q34" data-val="D" onclick="pickMCQ('q34','D')"><div class="letter">D</div><div style="padding-left:10px">They use tech to boost city life and efficiency.</div></div>
+</div></div>
+<div class="mcq-card qblock" id="qb-35"><div class="mcq-title">35 What is crucial for smart cities to truly succeed?</div><div class="mcq-options">
+  <div class="mcq-opt" data-q="q35" data-val="A" onclick="pickMCQ('q35','A')"><div class="letter">A</div><div style="padding-left:10px">Only collecting much more urban data.</div></div>
+  <div class="mcq-opt" data-q="q35" data-val="B" onclick="pickMCQ('q35','B')"><div class="letter">B</div><div style="padding-left:10px">Ethical governance and citizen involvement.</div></div>
+  <div class="mcq-opt" data-q="q35" data-val="C" onclick="pickMCQ('q35','C')"><div class="letter">C</div><div style="padding-left:10px">Ignoring what city citizens truly need.</div></div>
+  <div class="mcq-opt" data-q="q35" data-val="D" onclick="pickMCQ('q35','D')"><div class="letter">D</div><div style="padding-left:10px">Focusing strictly on economic growth alone.</div></div>
+</div></div>`
+  }
+};
+const CORRECT = {
+  q1:"body", q2:"good", q3:"exercise", q4:"energy", q5:"healthy", q6:"feel",
+  q7:"C", q8:"I", q9:"G", q10:"F", q11:"B", q12:"J", q13:"E", q14:"A",
+  q15:"A", q16:"B", q17:"E", q18:"D", q19:"F", q20:"G",
+  q21:"D", q22:"B", q23:"A", q24:"C",
+  q25:"False", q26:"True", q27:"False", q28:"True", q29:"False",
+  q30:"sustainability", q31:"environmental", q32:"data", q33:"success",
+  q34:"D", q35:"B"
+};
+const ACCEPT = {
+  q1:["body"],
+  q2:["good","happy"],
+  q3:["exercise"],
+  q4:["energy"],
+  q5:["healthy","strong"],
+  q6:["feel"],
+  q30:["sustainability","liveability"],
+  q33:["success","future"]
+};
+const EXPLAIN = {
+  q1:"Paragraph 1 says: 'When you exercise, your body gets more energy...'.",
+  q2:"Paragraph 1 notes exercise makes you feel good / happy overall.",
+  q3:"Paragraph 2 begins: 'When you exercise, your body gets much stronger.'",
+  q4:"Paragraph 2 states regular exercise gives you much more energy every day.",
+  q5:"Paragraph 2 concludes: 'exercise is key for a healthy body.'",
+  q6:"Paragraph 3 states exercise helps you feel less worried and much happier.",
+  q7:"Text 7 highlights the lead actress and lights/sound with an emotional ending (Statement C).",
+  q8:"Text 8 describes Moonlight on Fifth where actors played multiple characters despite little scenery (Statement I).",
+  q9:"Text 9 describes Not So Silent where actors involved the crowd and people went on stage (Statement G).",
+  q10:"Text 10 describes Through the Fog with no speaking, only movement, music, and silence (Statement F).",
+  q11:"Text 11 describes The Little Cloud for kids with colors, music, and dancing (Statement B).",
+  q12:"Text 12 describes Voices in the Light combining actors speaking with live musicians (Statement J).",
+  q13:"Text 13 describes Steel Walls about soldiers in a bunker during wartime with dim lighting and loud noises (Statement E).",
+  q14:"Text 14 describes Curtain Calls as a backstage comedy funny even for people outside theater (Statement A).",
+  q15:"Paragraph I focuses on international agreements, governments, and global cooperation.",
+  q16:"Paragraph II covers economic damages, insurance, disaster relief, and industry shifts.",
+  q17:"Paragraph III discusses satellites, sensors, climate models, and weather forecasting.",
+  q18:"Paragraph IV covers people displaced by climate conditions and 'climate refugees'.",
+  q19:"Paragraph V covers renewable energy, carbon capture, drought-resistant crops, and green infrastructure.",
+  q20:"Paragraph VI focuses on how people feel, respond psychologically, and engage with climate issues.",
+  q21:"Paragraph 1 states psychologists and neuroscientists study memory to understand how the brain processes and retains information.",
+  q22:"Paragraph 3 explains that long-term memory includes semantic memory (facts and general knowledge) and episodic memory (personal experiences).",
+  q23:"Paragraph 5 states that during sleep, the brain strengthens neural connections made during the day.",
+  q24:"Paragraph 5 notes that chronic stress damages brain regions involved in memory.",
+  q25:"Paragraph 3 states sensory memory captures brief impressions of environmental stimuli, not detailed information for years.",
+  q26:"Paragraph 2 states that memory failures can occur at encoding, storage, or retrieval, leading to forgetting.",
+  q27:"Paragraph 7 mentions treatments and medications that may enhance memory or slow disorders, not a complete stop to memory loss.",
+  q28:"Paragraph 6 notes memory errors matter in eyewitness testimony because legal outcomes may depend on witness memory accuracy.",
+  q29:"Paragraph 8 states that exploration of memory will remain one of the most important areas of research.",
+  q30:"Paragraph 1 highlights enhancing liveability, resource efficiency, and sustainability.",
+  q31:"Paragraph 3 focuses on the environmental benefits of smart cities.",
+  q32:"Paragraph 2 & 5 discuss collecting vast amounts of real-time data and personal data.",
+  q33:"Paragraph 5 concludes that ethical management and citizen involvement are key to genuine well-being and sustainability.",
+  q34:"Paragraph 1 & 4 show smart cities integrate technology to improve quality of life, efficiency, and public services.",
+  q35:"Paragraph 5 emphasizes ethical governance, privacy protection, and citizen involvement."
+};
+const Q_IDS = Array.from({length:35}, (_, i) => `q${i+1}`);
+const Q_LABELS = Array.from({length:35}, (_, i) => String(i+1));
+const QTEXT = {
+  q1:"1 – When you exercise, your _____ gets more energy",
+  q2:"2 – makes you feel _____ overall",
+  q3:"3 – When you _____, your body gets much stronger",
+  q4:"4 – gives you much more _____ every day",
+  q5:"5 – key for a _____ body",
+  q6:"6 – helps you _____ less worried",
+  q7:"7 – The Clockmaker's Secret",
+  q8:"8 – Moonlight on Fifth",
+  q9:"9 – Not So Silent",
+  q10:"10 – Through the Fog",
+  q11:"11 – The Little Cloud",
+  q12:"12 – Voices in the Light",
+  q13:"13 – Steel Walls",
+  q14:"14 – Curtain Calls",
+  q15:"15 – Paragraph I", q16:"16 – Paragraph II", q17:"17 – Paragraph III",
+  q18:"18 – Paragraph IV", q19:"19 – Paragraph V", q20:"20 – Paragraph VI",
+  q21:"21 – Psychologists study memory to...",
+  q22:"22 – Long-term memory includes...",
+  q23:"23 – Sleep is important because it...",
+  q24:"24 – Chronic stress may...",
+  q25:"25 – Sensory memory stores detailed information for years.",
+  q26:"26 – Failures in different memory phases can cause information to be lost.",
+  q27:"27 – Scientists have found a way to stop memory loss completely.",
+  q28:"28 – In law, knowing how memory fails is important because witness statements can affect verdicts.",
+  q29:"29 – The exploration of memory will no longer be a primary area of research.",
+  q30:"30 – boost urban _____",
+  q31:"31 – offer key _____ benefits",
+  q32:"32 – extensive _____ gathering",
+  q33:"33 – the _____ of smart cities hinges on ethical management",
+  q34:"34 – What is a key feature of smart cities?",
+  q35:"35 – What is crucial for smart cities to truly succeed?"
+};
+const answers = {};
+const savedPassage = {};
+let activePart = 1;
+let currentQ = 0;
+let testFinished = false;
+function normalizeAnswer(v){return String(v||'').trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ');}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function answersMatch(id,user){
+  const u=normalizeAnswer(user);
+  if(!u || !CORRECT[id]) return false;
+  const list=ACCEPT[id]||[CORRECT[id]];
+  return list.some(x=>normalizeAnswer(x)===u);
+}
+function getCEFRLevel(score, total){
+  const pct = (score / total) * 100;
+  if(pct >= 86) return { code: "C2", title: "C2 (Mastery)", desc: "You understand complex texts, subtle meanings, and implied arguments with high accuracy." };
+  if(pct >= 72) return { code: "C1", title: "C1 (Effective Operational Proficiency)", desc: "You handle detailed texts, abstract ideas, and inference reliably." };
+  if(pct >= 54) return { code: "B2", title: "B2 (Vantage)", desc: "You understand main ideas and specific details across standard and semi-technical texts." };
+  if(pct >= 35) return { code: "B1", title: "B1 (Threshold)", desc: "You grasp clear everyday information and main points in familiar topics." };
+  if(pct >= 18) return { code: "A2", title: "A2 (Waystage)", desc: "You identify basic facts and simple phrases in short passages." };
+  return { code: "A1", title: "A1 (Breakthrough)", desc: "Beginner level — keep practicing reading comprehension and vocabulary." };
+}
+function calculateResults(){
+  let score = 0;
+  const correctItems = [];
+  Q_IDS.forEach((id, idx) => {
+    if(answersMatch(id, answers[id] || '')){
+      score++;
+      correctItems.push(Q_LABELS[idx]);
+    }
+  });
+  const total = Q_IDS.length;
+  const pct = Math.round((score / total) * 100);
+  const level = getCEFRLevel(score, total);
+  return { score, total, pct, level, correctItems };
+}
+function lockTestInputs(){
+  document.querySelectorAll('.answer-input, .answer-select').forEach(el => {
+    el.disabled = true;
+  });
+  document.querySelectorAll('.mcq-opt').forEach(opt => {
+    opt.style.pointerEvents = 'none';
+  });
+}
+function setCurrent(id){const i=Q_IDS.indexOf(id);if(i>=0){currentQ=i;renderDots();}}
+function isAnswered(id){return normalizeAnswer(answers[id])!=='';}
+function partOfIndex(idx){
+  if(idx <= 5) return 1;
+  if(idx <= 13) return 2;
+  if(idx <= 19) return 3;
+  if(idx <= 28) return 4;
+  return 5;
+}
+function switchPart(partNum, targetIdx = null){
+  const pPane = document.getElementById('passagePane');
+  if(pPane.innerHTML) savedPassage[activePart] = pPane.innerHTML;
+  activePart = partNum;
+  [1,2,3,4,5].forEach(n => document.getElementById('tab'+n).classList.toggle('active', n===partNum));
+  document.getElementById('partTitle').textContent = PARTS[partNum].title;
+  document.getElementById('partSub').textContent = PARTS[partNum].sub;
+  pPane.innerHTML = savedPassage[partNum] || PARTS[partNum].passage;
+  document.getElementById('qPane').innerHTML = PARTS[partNum].questions;
+  bindInputs();
+  if(testFinished) lockTestInputs();
+  if(targetIdx !== null){
+    currentQ = targetIdx;
+  } else {
+    currentQ = partNum===1 ? 0 : partNum===2 ? 6 : partNum===3 ? 14 : partNum===4 ? 20 : 29;
+  }
+  renderDots();
+}
+function bindInputs(){
+  document.querySelectorAll('.answer-select').forEach(el => {
+    if(answers[el.dataset.q]) el.value = answers[el.dataset.q];
+    el.addEventListener('change', ()=>{if(testFinished)return;answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+    el.addEventListener('focus', ()=>setCurrent(el.dataset.q));
+  });
+  document.querySelectorAll('.answer-input').forEach(el => {
+    if(answers[el.dataset.q]) el.value = answers[el.dataset.q];
+    el.addEventListener('input', ()=>{if(testFinished)return;answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+    el.addEventListener('focus', ()=>setCurrent(el.dataset.q));
+  });
+  document.querySelectorAll('.mcq-opt').forEach(opt => {
+    const q = opt.dataset.q;
+    if(answers[q] === opt.dataset.val) opt.classList.add('selected');
+  });
+}
+function pickMCQ(q, val){
+  if(testFinished) return;
+  answers[q] = (answers[q] === val) ? '' : val;
+  document.querySelectorAll(`.mcq-opt[data-q="${q}"]`).forEach(el => {
+    el.classList.toggle('selected', el.dataset.val === answers[q]);
+  });
+  setCurrent(q);
+  renderDots();
+}
+function renderDots(){
+  let d = `<span class="plabel">Part ${activePart}</span>`;
+  Q_IDS.forEach((id,i) => {
+    d += `<div class="dot ${isAnswered(id)?'ans':''} ${i===currentQ?'cur':''}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;
+  });
+  document.getElementById('dotsBar').innerHTML = d;
+  document.getElementById('btnPrev').disabled = currentQ===0;
+  document.getElementById('btnNext').disabled = currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+  currentQ = Math.max(0, Math.min(Q_IDS.length-1, i));
+  const targetPart = partOfIndex(currentQ);
+  if(targetPart !== activePart){
+    switchPart(targetPart, currentQ);
+  }
+  const lbl = Q_LABELS[currentQ];
+  const el = document.getElementById('qb-' + lbl);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+  const inp = document.querySelector(`[data-q="${Q_IDS[currentQ]}"]`);
+  if(inp && inp.focus) inp.focus();
+  renderDots();
+}
+function navQ(dir){jumpToQ(currentQ + dir);}
+const ctxMenu=document.getElementById('ctxMenu');let savedRange=null,clickedHL=null;
+function show(id){document.getElementById(id).style.display='';}
+function hide(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function onMU(e){
+  if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;
+  const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+  if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;show('ctxHL');show('ctxSep1');show('ctxNote');hide('ctxSep2');hide('ctxClear');showMenu(e);e.stopPropagation();}
+  else if(hlT){clickedHL=hlT;savedRange=null;hide('ctxHL');hide('ctxSep1');hide('ctxNote');show('ctxSep2');show('ctxClear');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function wrapRange(cls,note){if(!savedRange)return;try{const sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;savedRange.surroundContents(sp);}catch(err){const f=savedRange.extractContents(),sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;sp.appendChild(f);savedRange.insertNode(sp);}window.getSelection().removeAllRanges();savedRange=null;}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+(function(){
+  const handle=document.getElementById('dragHandle');let dragging=false,startX=0,startW=0;
+  handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+  document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+  document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+let secs=0,timerStarted=false,timerStopped=false,timerInterval=null;
+function renderTimer(){const mins=Math.floor(secs/60),seconds=secs%60;document.getElementById('timerTxt').textContent=String(mins).padStart(2,'0')+':'+String(seconds).padStart(2,'0');}
+function startTimer(){if(timerStarted||timerStopped)return;timerStarted=true;renderTimer();timerInterval=setInterval(()=>{secs++;renderTimer();},1000);}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}timerStarted=false;timerStopped=true;}
+function openFinishConfirm(){
+  if(testFinished){
+    openReview();
+    return;
+  }
+  document.getElementById('finishConfirm').classList.add('on');
+}
+function closeFinishConfirm(){
+  document.getElementById('finishConfirm').classList.remove('on');
+}
+function confirmFinishTest(){
+  testFinished = true;
+  stopTimer();
+  lockTestInputs();
+  closeFinishConfirm();
+  const fBtn = document.getElementById('finishTestBtn');
+  fBtn.textContent = 'Finished';
+  fBtn.classList.add('finished');
+  openReview();
+}
+function openReview(){
+  if(!testFinished) return;
+  const res = calculateResults();
+  const timeStr = document.getElementById('timerTxt').textContent;
+  const correctText = res.correctItems.length ? res.correctItems.join(', ') : 'None';
+  let items='';
+  Q_IDS.forEach((id,idx)=>{
+    const user=answers[id]||'', ok=answersMatch(id,user);
+    const corrDisplay = CORRECT[id] || '—';
+    items+=`<div class="ritem"><div class="rlabel">Item ${Q_LABELS[idx]}</div><div style="margin-bottom:5px">${escapeHTML(QTEXT[id])}</div><div>Your answer: <b>${escapeHTML(user||'—')}</b> &nbsp; ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Key: <b>'+escapeHTML(corrDisplay)+'</b>'}</div><div class="explain-box"><b>Explanation:</b> ${escapeHTML(EXPLAIN[id]||'')}</div></div>`;
+  });
+  document.getElementById('scoreCard').innerHTML=`
+    <div class="score-top">
+      <div class="band">${res.score} / ${res.total}</div>
+      <div class="level-badge">Level: ${escapeHTML(res.level.title)}</div>
+    </div>
+    <div><b>Correct answers:</b> ${res.score} out of ${res.total} (${res.pct}%) &nbsp; | &nbsp; <b>Time:</b> ${timeStr}</div>
+    <div class="level-desc">${escapeHTML(res.level.desc)}</div>`;
+  document.getElementById('correctSummaryBox').innerHTML =
+    `<b>Correct items (${res.correctItems.length}):</b> ${escapeHTML(correctText)}`;
+  document.getElementById('revItems').innerHTML=items;
+  document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeReview();});
+document.getElementById('finishConfirm').addEventListener('click',e=>{if(e.target===e.currentTarget)closeFinishConfirm();});
+switchPart(1, 0);
+startTimer();
+</script>
+</body>
+</html>
